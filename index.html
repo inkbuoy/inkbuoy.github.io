@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkbuoy: open firmware for e-ink readers</title>
+<meta name="description" content="Inkbuoy is open firmware for small e-ink readers: a full e-reader plus Meshtastic and MeshCore clients over Bluetooth.">
+<link rel="icon" href="inkbuoy-logo.svg" type="image/svg+xml">
+<style>
+  :root { --ink: #1b1b1b; --paper: #f7f6f2; --muted: #5a5a55; --rule: #d6d4cc; --accent: #0a2c80; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 22px 72px; }
+  header.top { display: flex; align-items: center; gap: 14px; }
+  header.top img { width: 56px; height: 56px; }
+  header.top h1 { font-size: 2.1rem; margin: 0; letter-spacing: -0.01em; }
+  .lede { font-size: 1.2rem; margin: 18px 0 8px; }
+  .muted { color: var(--muted); }
+  h2 { font-size: 1.35rem; margin: 44px 0 10px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.05rem; margin: 24px 0 6px; }
+  ul { padding-left: 1.2em; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #ecebe5; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #ecebe5; padding: 12px 14px; overflow-x: auto; border-radius: 4px; font-size: 0.9rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 10px 0; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 4px; }
+  .button { display: inline-block; padding: 10px 16px; border: 1.5px solid var(--ink); border-radius: 4px; text-decoration: none; color: var(--ink); font-weight: 600; }
+  .button.primary { background: var(--ink); color: var(--paper); }
+  .button.soon { border-style: dashed; color: var(--muted); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<header class="top">
+  <img src="inkbuoy-logo.svg" alt="" width="56" height="56">
+  <h1>Inkbuoy</h1>
+</header>
+
+<p class="lede">Open firmware for small e-ink readers: a full e-reader, plus Meshtastic and MeshCore clients that let the reader send and receive messages over a mesh radio network.</p>
+
+<p class="muted">Inkbuoy is based on CrossPoint Reader. It is being tested on the Xteink X4 Pro, with the Xteink X3 to follow. There is no public release yet.</p>
+
+<div class="buttons">
+  <span class="button soon">Install from your browser: coming soon</span>
+</div>
+
+<h2>What it does</h2>
+<ul>
+  <li><strong>Reads books.</strong> The CrossPoint e-reader: continue reading, a library, browse files, and OPDS catalogs.</li>
+  <li><strong>Talks over mesh.</strong> The reader pairs over Bluetooth LE with a separate Meshtastic or MeshCore node and syncs on demand: connect, download, send, disconnect.</li>
+  <li><strong>Home screen.</strong> Your current book, then Read, Meshtastic, MeshCore, Settings, and Plugins when plugins are on. Three Inkbuoy themes, all with night mode.</li>
+  <li><strong>Sleep screen.</strong> The Inkbuoy logo while the reader sleeps.</li>
+</ul>
+
+<h2>MeshCore</h2>
+<p>Messages, contacts and radio settings with a MeshCore node. New, and only briefly tried with a real node. Each mesh network needs its own node.</p>
+
+<h2>Meshtastic</h2>
+<h3>Pairing and sync</h3>
+<p><strong>Meshtastic, Mesh settings, Bluetooth</strong> shows the saved node. <strong>Pair</strong> scans for Meshtastic nodes over Bluetooth LE and pairs with one, using the PIN the node shows or has set. <strong>Disconnect</strong> frees the node for a phone, and <strong>Forget this node</strong> removes it. A sync downloads the node list and channels, and sends and receives messages. <strong>Refresh node list</strong> downloads the nodes again.</p>
+
+<h3>Chat</h3>
+<ul>
+  <li>Conversations for channels and direct chats. <strong>Nodes</strong> lists the nodes to start a direct chat.</li>
+  <li>Message bubbles, a message bar, replies, and delivery status.</li>
+  <li>An envelope in the status bar while a direct message is unread.</li>
+  <li><strong>Quick replies</strong>: choose a reply from a list, one of the last five messages you sent, or open the keyboard. Quick replies live in a plain text file on the SD card, one per line, and you can edit them over File transfer.</li>
+</ul>
+
+<h3>Mesh settings</h3>
+<table>
+  <tr><th>Setting</th><th>Choices</th><th>What it does</th></tr>
+  <tr><td>Check for messages</td><td>Off, every 5, 15, 30 or 60 minutes</td><td>Checks in the background while the reader is awake</td></tr>
+  <tr><td>Check while asleep</td><td>Off (default), On</td><td>Wakes from sleep at the check interval, only with a node paired and the battery at 20% or more</td></tr>
+  <tr><td>Chat text</td><td>Normal, Large</td><td>Message size in conversations (Large is the default on the X3)</td></tr>
+  <tr><td>Keyboard</td><td>Grid (default), Quick</td><td>Typing for readers that have only buttons</td></tr>
+</table>
+
+<h3>Keyboards for button-only readers</h3>
+<ul>
+  <li><strong>Grid</strong>: a QWERTY letter grid, moved with the arrow buttons.</li>
+  <li><strong>Quick</strong>: two presses per letter. The first picks a group of letters, the second picks the letter. Word suggestions appear under the text, and one press picks one.</li>
+</ul>
+<p>Word suggestions come first from recent chat messages, then from a built-in list of 10,000 English words, based on <a href="https://github.com/rspeer/wordfreq">wordfreq</a> 3.1.1 (data under CC BY-SA 4.0).</p>
+
+<h2 id="install">Install</h2>
+<p>Coming with the first release: a web page that installs Inkbuoy over a USB cable, in Chrome or Edge.</p>
+
+<h2>Open source</h2>
+<p>Inkbuoy is free software under the GNU General Public License, version 3 or later. It links a GPL TLS library (wolfSSL). It is a fork of <a href="https://github.com/crosspoint-reader/crosspoint-reader">CrossPoint Reader</a>, which is MIT licensed; that notice is kept with the code. The file <code>NOTICE.md</code> lists every linked component, its licence, and where its source is.</p>
+<p class="muted">The source code will be published with the first release.</p>
+
+<footer>
+  <p>Inkbuoy is not affiliated with Xteink, Meshtastic LLC, the MeshCore project or the CrossPoint Reader project. Meshtastic® is a registered trademark of Meshtastic LLC. Xteink is the maker of the readers named here.</p>
+</footer>
+
+</main>
+</body>
+</html>
