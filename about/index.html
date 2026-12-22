@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Inkbuoy: a project of Incognati</title>
+<meta name="description" content="Inkbuoy is a project of Incognati, which makes useful tools for navigation through space, time, and what we know.">
+<link rel="canonical" href="https://inkbuoy.com/about/">
+<meta name="theme-color" content="#0f1820">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkbuoy">
+<meta property="og:title" content="About Inkbuoy: a project of Incognati">
+<meta property="og:description" content="Open firmware for small e-ink readers: books, Meshtastic and MeshCore on one quiet screen.">
+<meta property="og:url" content="https://inkbuoy.com/about/">
+<meta property="og:image" content="https://inkbuoy.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../inkbuoy-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../#top" aria-label="Inkbuoy"><img src="../inkbuoy-logo.svg" alt=""><span>Ink<b>buoy</b></span></a>
+  <nav aria-label="Sections"><a href="../#reading">Reading</a><a href="../#mesh">Messaging</a><a href="../#themes">Themes</a><a href="../#readers">Devices</a><a href="../#roadmap">Roadmap</a><a href="../#install">Install</a><a href="../#faq">FAQ</a><a href="./" aria-current="page">About</a></nav>
+  <button id="theme" type="button">Light/dark</button>
+</div></header>
+
+<main id="top">
+<div class="mast"><div class="wrap title"><h1>About</h1><p><a href="../">Inkbuoy</a> is a project of <strong>Incognati</strong>.</p></div></div>
+<section><div class="wrap text">
+  <p>Incognati makes useful tools for navigation, through space, time, and what we know. Some help you find your way across the land: contour lines, shaded relief, and radios that keep people in touch where there's no cell signal. Others help you find your way through ideas. And some turn the instrument around, toward how we think. They're tools for metacognition: noticing what we assume, how sure we really are, and when to look again. All of them start from the same questions: where am I, and how do I know?</p>
+  <p>The tools share a few habits:</p>
+  <ul>
+    <li><strong>Free to use.</strong> Data and code are openly licensed.</li>
+    <li><strong>Built to work offline.</strong> On your own device, with no account and no connection needed once you have them.</li>
+    <li><strong>Open about their sources.</strong> Every dataset says where it came from, and every guide shows its working.</li>
+    <li><strong>Made to be built on.</strong> Standard formats, so other projects can use them.</li>
+  </ul>
+</div></section>
+<section><div class="wrap">
+  <h2>The projects</h2>
+  <div class="cards">
+    <a class="card" href="https://inkbuoy.com/"><h3>Inkbuoy</h3><p>E-reader firmware with Meshtastic and MeshCore clients.</p></a>
+    <a class="card" href="https://contournado.com/"><h3>Contournado</h3><p>Free contour lines and hillshade by administrative district, expanding to the entire Earth and beyond.</p></a>
+    <a class="card" href="https://counterbind.com/"><h3>Counterbind</h3><p>An off-grid mesh radio messaging server.</p></a>
+    <a class="card" href="https://jinxmesh.com/"><h3>JinxMesh</h3><p>Keyboard-first firmware for mesh radio handhelds.</p></a>
+    <a class="card" href="https://incognati.com/"><h3>Incognati</h3><p>Navigation instruments for ideas.</p></a>
+  </div>
+</div></section>
+<section><div class="wrap text">
+  <h2>Contact</h2>
+  <p>If you find errors or factual mistakes, please don't hesitate to contact us at <a href="mailto:incognati@incognati.com">incognati@incognati.com</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Inkbuoy · code GPL-3.0-or-later · <a href="https://github.com/inkbuoy">GitHub</a> · <a href="mailto:incognati@incognati.com">incognati@incognati.com</a></p>
+</div></footer>
+<div class="wrap kofi"><a class="btn go" href="https://ko-fi.com/X3U521F6CP" target="_blank" rel="noopener">Support this project on Ko-fi</a></div>
+<script>
+document.getElementById('theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>

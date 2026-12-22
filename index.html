@@ -3,102 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inkbuoy: open firmware for e-ink readers</title>
-<meta name="description" content="Inkbuoy is open firmware for small e-ink readers: a full e-reader plus Meshtastic and MeshCore clients over Bluetooth.">
+<title>Inkbuoy: e-reader firmware with off-grid messaging</title>
+<meta name="description" content="Open-source firmware for ESP32 e-ink readers, with built-in Meshtastic and MeshCore clients.">
+<link rel="canonical" href="https://inkbuoy.com/">
+<meta name="theme-color" content="#0f1820">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkbuoy">
+<meta property="og:title" content="Inkbuoy: e-reader firmware with off-grid messaging">
+<meta property="og:description" content="Open-source firmware for ESP32 e-ink readers, with built-in Meshtastic and MeshCore clients.">
+<meta property="og:url" content="https://inkbuoy.com/">
+<meta property="og:image" content="https://inkbuoy.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="inkbuoy-logo.svg" type="image/svg+xml">
-<style>
-  :root { --ink: #1b1b1b; --paper: #f7f6f2; --muted: #5a5a55; --rule: #d6d4cc; --accent: #0a2c80; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 22px 72px; }
-  header.top { display: flex; align-items: center; gap: 14px; }
-  header.top img { width: 56px; height: 56px; }
-  header.top h1 { font-size: 2.1rem; margin: 0; letter-spacing: -0.01em; }
-  .lede { font-size: 1.2rem; margin: 18px 0 8px; }
-  .muted { color: var(--muted); }
-  h2 { font-size: 1.35rem; margin: 44px 0 10px; padding-top: 18px; border-top: 1px solid var(--rule); }
-  h3 { font-size: 1.05rem; margin: 24px 0 6px; }
-  ul { padding-left: 1.2em; }
-  li { margin: 4px 0; }
-  a { color: var(--accent); }
-  code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #ecebe5; padding: 1px 5px; border-radius: 3px; }
-  pre { background: #ecebe5; padding: 12px 14px; overflow-x: auto; border-radius: 4px; font-size: 0.9rem; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 10px 0; }
-  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  th { font-weight: 600; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 4px; }
-  .button { display: inline-block; padding: 10px 16px; border: 1.5px solid var(--ink); border-radius: 4px; text-decoration: none; color: var(--ink); font-weight: 600; }
-  .button.primary { background: var(--ink); color: var(--paper); }
-  .button.soon { border-style: dashed; color: var(--muted); }
-  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
-</style>
+<link rel="stylesheet" href="style.css">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
-<main>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Inkbuoy"><img src="inkbuoy-logo.svg" alt=""><span>Ink<b>buoy</b></span></a>
+  <nav aria-label="Sections"><a href="#reading">Reading</a><a href="#mesh">Messaging</a><a href="#themes">Themes</a><a href="#readers">Devices</a><a href="#roadmap">Roadmap</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="about/">About</a></nav>
+  <button id="theme" type="button">Light/dark</button>
+</div></header>
 
-<header class="top">
-  <img src="inkbuoy-logo.svg" alt="" width="56" height="56">
-  <h1>Inkbuoy</h1>
-</header>
+<main id="top">
+<div class="mast"><div class="wrap hero">
+  <div>
+    <h1>E-reader firmware <span>with off&#8209;grid messaging</span></h1>
+    <p>Inkbuoy is open-source firmware for ESP32 e-ink readers. It combines a full-featured e-reader with native Meshtastic and MeshCore clients.</p>
+    <p>The reader pairs with a mesh radio over Bluetooth. Messaging requires no phone, account or internet connection.</p>
+    <div class="cta"><a class="btn go" href="#install">Installation</a><a class="btn" href="#readers">Supported devices</a></div>
+    <div class="status">v0.8 · in final testing</div>
+  </div>
+  <div class="pair">
+    <div class="device"><img src="img/home.png" width="480" height="800" alt="Inkbuoy home screen: Moby-Dick in progress, then Read, Meshtastic, MeshCore and Settings"></div>
+    <div class="device"><img src="img/chat.png" width="480" height="800" alt="A MeshCore direct chat with delivered messages"></div>
+  </div>
+</div></div>
 
-<p class="lede">Open firmware for small e-ink readers: a full e-reader, plus Meshtastic and MeshCore clients that let the reader send and receive messages over a mesh radio network.</p>
+<section id="screens"><div class="wrap">
+  <p class="kicker">Interface</p>
+  <h2>Designed for e-ink</h2>
+  <p class="lede">High-contrast, list-based screens that work with touch or buttons. Shown on the Xteink X4 Pro with sample data.</p>
+  <div class="shots">
+    <figure><img src="img/book.png" width="480" height="800" loading="lazy" alt="A page of Moby-Dick"><figcaption><b>Reader</b>EPUB with custom fonts</figcaption></figure>
+    <figure><img src="img/meshcore.png" width="480" height="800" loading="lazy" alt="MeshCore screen with channels and a direct chat"><figcaption><b>MeshCore</b>Channels, messages, contacts</figcaption></figure>
+    <figure><img src="img/nodes.png" width="480" height="800" loading="lazy" alt="List of Meshtastic nodes with distance and when they were heard"><figcaption><b>Meshtastic nodes</b>Last heard, hops and distance</figcaption></figure>
+    <figure><img src="img/map.png" width="480" height="800" loading="lazy" alt="Map with shorelines and node positions"><figcaption><b>Map</b>Offline shorelines and nodes</figcaption></figure>
+  </div>
+</div></section>
 
-<p class="muted">Inkbuoy is based on CrossPoint Reader. It is being tested on the Xteink X4 Pro, with the Xteink X3 to follow. There is no public release yet.</p>
+<section id="reading"><div class="wrap">
+  <p class="kicker">Reading</p>
+  <h2>A complete e-reader</h2>
+  <p class="lede">Inkbuoy is based on CrossPoint Reader and retains its full reading feature set.</p>
+  <div class="cols">
+    <div><h3>Formats and library</h3><p>EPUB, XTC and plain text from the SD card, browsed by folder or through a library sorted by title, author or date.</p></div>
+    <div><h3>Reading tools</h3><p>Bookmarks, highlights, offline dictionary, custom fonts, and control of type size, spacing and margins.</p></div>
+    <div><h3>File transfer</h3><p>Browser upload, WebDAV, Calibre and OPDS catalogs. USB drive mode on the X4 Pro.</p></div>
+    <div><h3>Resume on wake</h3><p>The reader returns to the last page or screen after sleep. This can be disabled in settings.</p></div>
+    <div><h3>Message indicator</h3><p>A status bar icon marks unread direct messages without interrupting the page.</p></div>
+    <div><h3>Clock</h3><p>Status bar clock with time zone support and automatic daylight saving time.</p></div>
+  </div>
+</div></section>
 
-<div class="buttons">
-  <span class="button soon">Install from your browser: coming soon</span>
-</div>
+<section id="mesh"><div class="wrap">
+  <p class="kicker">Messaging</p>
+  <h2>Meshtastic and MeshCore</h2>
+  <p class="lede">Each network has a dedicated client. The two protocols are not interoperable, so each client pairs with its own radio. Either can be hidden if unused.</p>
+  <div class="table"><table class="cmp">
+    <thead><tr><th></th><th>Meshtastic</th><th>MeshCore</th></tr></thead>
+    <tbody>
+      <tr><th>Messages</th><td data-l="Meshtastic">Channels and direct chats, replies, reactions, quick replies</td><td data-l="MeshCore">Channels and direct chats</td></tr>
+      <tr><th>Delivery</th><td data-l="Meshtastic">Status shown for each sent message</td><td data-l="MeshCore">Status shown for direct messages; the protocol does not acknowledge channel messages</td></tr>
+      <tr><th>Nodes and contacts</th><td data-l="Meshtastic">Node list with distance, battery, last heard and trace route</td><td data-l="MeshCore">Contact list with routes; repeaters, sensors and rooms optional</td></tr>
+      <tr><th>Map</th><td data-l="Meshtastic">Nodes over shorelines, on readers with extra memory (PSRAM)</td><td data-l="MeshCore">Planned</td></tr>
+      <tr><th>Radio settings</th><td data-l="Meshtastic">Region, preset, hops, role, names and position interval</td><td data-l="MeshCore">25 regional presets or custom values, transmit power, name</td></tr>
+      <tr><th>Status</th><td data-l="Meshtastic">Tested on hardware</td><td data-l="MeshCore">New in this release; limited hardware testing</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The reader maintains one Bluetooth connection at a time. Opening one client disconnects the other.</p>
+  <div class="cols">
+    <div><h3>Background checks</h3><p>Messages are retrieved every 5, 15, 30 or 60 minutes. Both networks are checked in a single cycle to reduce power use.</p></div>
+    <div><h3>Checks during sleep</h3><p>Optionally, the reader wakes on the same schedule and returns to sleep unless a direct message has arrived.</p></div>
+    <div><h3>Button input</h3><p>Devices without touch use an on-screen letter grid. The Meshtastic client adds a reduced-keystroke keyboard with word prediction.</p></div>
+  </div>
+  <pre class="log" aria-label="Example of one background check"><i>08:30:00</i> <s>wake</s>  background check
+<i>08:30:01</i> <b>Meshtastic</b>  connected, encrypted
+<i>08:30:09</i> <u>recv</u>  <b>LongFast</b>    1 channel message
+<i>08:30:10</i> <b>MeshCore</b>    connected, encrypted
+<i>08:30:14</i> <u>recv</u>  <b>direct</b>      1 direct message
+<i>08:30:15</i> <s>done</s>  bluetooth off, next check 08:45</pre>
+</div></section>
 
-<h2>What it does</h2>
-<ul>
-  <li><strong>Reads books.</strong> The CrossPoint e-reader: continue reading, a library, browse files, and OPDS catalogs.</li>
-  <li><strong>Talks over mesh.</strong> The reader pairs over Bluetooth LE with a separate Meshtastic or MeshCore node and syncs on demand: connect, download, send, disconnect.</li>
-  <li><strong>Home screen.</strong> Your current book, then Read, Meshtastic, MeshCore, Settings, and Plugins when plugins are on. Three Inkbuoy themes, all with night mode.</li>
-  <li><strong>Sleep screen.</strong> The Inkbuoy logo while the reader sleeps.</li>
-</ul>
+<section id="themes"><div class="wrap">
+  <p class="kicker">Themes</p>
+  <h2>Three built-in themes</h2>
+  <p class="lede">Each includes a night mode. Standard CrossPoint themes are also supported.</p>
+  <div class="shots">
+    <figure><img src="img/home.png" width="480" height="800" loading="lazy" alt="Waterline theme home screen"><figcaption><b>Waterline</b>Default theme</figcaption></figure>
+    <figure><img src="img/chart.png" width="480" height="800" loading="lazy" alt="Chart theme home screen with a compass rose"><figcaption><b>Chart</b>Nautical chart styling</figcaption></figure>
+    <figure><img src="img/lantern.png" width="480" height="800" loading="lazy" alt="Lantern theme home screen with a lit buoy"><figcaption><b>Lantern</b>High-contrast header</figcaption></figure>
+    <figure><img src="img/night.png" width="480" height="800" loading="lazy" alt="Waterline theme in night mode"><figcaption><b>Night mode</b>Available in all themes</figcaption></figure>
+  </div>
+</div></section>
 
-<h2>MeshCore</h2>
-<p>Messages, contacts and radio settings with a MeshCore node. New, and only briefly tried with a real node. Each mesh network needs its own node.</p>
+<section id="readers"><div class="wrap">
+  <p class="kicker">Hardware</p>
+  <h2>Device support</h2>
+  <p class="lede">Inkbuoy is designed to run on any capable device supported by CrossPoint Reader. Display, input, storage and power are handled by the FreeInk SDK, and the mesh clients depend only on Bluetooth and available memory, so porting requires little device-specific code.</p>
+  <div class="table"><table class="cmp">
+    <thead><tr><th>Device</th><th>Status in v0.8</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><th>Xteink X4 Pro</th><td data-l="Status"><span class="yes">Supported</span></td><td data-l="Notes">Primary development device. Full feature set, including the map.</td></tr>
+      <tr><th>Xteink X3</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">No map; reduced node and contact list sizes.</td></tr>
+      <tr><th>Xteink X4</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">Shares the X3 build.</td></tr>
+      <tr><th>Xteink X4 Classic</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">X4 Pro platform with button input.</td></tr>
+      <tr><th>M5Stack Paper Mono</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">Touch and front light.</td></tr>
+      <tr><th>Seeed Sticky</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">Touch.</td></tr>
+      <tr><th>Onyx Picco / BOOX Tiles</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">Touch and front light. No over-the-air updates.</td></tr>
+      <tr><th>Metalio E-Ink 4</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">Touch and volume buttons.</td></tr>
+      <tr><th>EEGO Reader A4</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">Touch, with or without a front light.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Experimental builds include the mesh clients but have not been validated on that device. Back up the existing firmware before installing.</p>
+  <div class="cols">
+    <div><h3>ESP32-S3 with PSRAM</h3><p>Recommended: 8 MB PSRAM and 16 MB flash. Supports the full feature set, including the map.</p></div>
+    <div><h3>ESP32-C3</h3><p>Runs with reduced list sizes and without the map, due to limited memory.</p></div>
+    <div><h3>Candidate devices</h3><p>LilyGo T5 S3, M5Stack PaperS3, Waveshare ESP32-S3 3.97 and OnePage (ESP32-C61) are supported by the SDK and need a build target.</p></div>
+  </div>
+  <p class="note">A separate Bluetooth-capable radio running Meshtastic or MeshCore is required for messaging.</p>
+</div></section>
 
-<h2>Meshtastic</h2>
-<h3>Pairing and sync</h3>
-<p><strong>Meshtastic, Mesh settings, Bluetooth</strong> shows the saved node. <strong>Pair</strong> scans for Meshtastic nodes over Bluetooth LE and pairs with one, using the PIN the node shows or has set. <strong>Disconnect</strong> frees the node for a phone, and <strong>Forget this node</strong> removes it. A sync downloads the node list and channels, and sends and receives messages. <strong>Refresh node list</strong> downloads the nodes again.</p>
+<section id="roadmap"><div class="wrap">
+  <p class="kicker">Roadmap</p>
+  <h2>Development roadmap</h2>
+  <p class="lede">Milestones are listed in order of priority. Dates are not set.</p>
+  <div class="table"><table class="cmp">
+    <thead><tr><th>Release</th><th>Focus</th><th>Scope</th></tr></thead>
+    <tbody>
+      <tr><th>v0.8</th><td data-l="Focus"><span class="yes">Initial release</span></td><td data-l="Scope">Reader, Meshtastic and MeshCore clients, MeshCore room login, themes and background checks on the X4 Pro. Experimental builds for other devices.</td></tr>
+      <tr><th>v0.9</th><td data-l="Focus">Stability</td><td data-l="Scope">Fixes from field use, battery measurements and memory optimization. Full support for the X3.</td></tr>
+      <tr><th>v1.0</th><td data-l="Focus">Daily use</td><td data-l="Scope">Proven long-term stability. Choice of Meshtastic or MeshCore at installation on the X3 and X4.</td></tr>
+      <tr><th>After 1.0</th><td data-l="Focus">Device support</td><td data-l="Scope">Validation of experimental devices, followed by builds for LilyGo, M5Stack PaperS3, Waveshare and OnePage.</td></tr>
+      <tr><th>After 1.0</th><td data-l="Focus">Messaging</td><td data-l="Scope">Joining MeshCore channels from the reader, and MeshCore contacts on the map.</td></tr>
+      <tr><th>Exploratory</th><td data-l="Focus">Companion tools</td><td data-l="Scope">Companion display for other Bluetooth devices, such as the Flipper Zero.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
 
-<h3>Chat</h3>
-<ul>
-  <li>Conversations for channels and direct chats. <strong>Nodes</strong> lists the nodes to start a direct chat.</li>
-  <li>Message bubbles, a message bar, replies, and delivery status.</li>
-  <li>An envelope in the status bar while a direct message is unread.</li>
-  <li><strong>Quick replies</strong>: choose a reply from a list, one of the last five messages you sent, or open the keyboard. Quick replies live in a plain text file on the SD card, one per line, and you can edit them over File transfer.</li>
-</ul>
+<section id="install"><div class="wrap text">
+  <p class="kicker">Installation</p>
+  <h2>First release: v0.8</h2>
+  <p>v0.8 is in final testing. Firmware, source code and a web installer will be published here with the release.</p>
+  <p>The web installer will support the X4 Pro and requires Chrome or Edge on a computer and a USB data cable. It identifies the connected device before writing and can back up the existing firmware. SD card contents are not modified.</p>
+  <p>Firmware for other devices will be available as release downloads.</p>
+  <p class="note"><b>Do not install on a USB-locked reader.</b> Some Xteink readers sold by third-party retailers have USB flashing locked. Installing firmware other than CrossPoint or CrossInk can lock the device again, possibly permanently. Readers purchased from xteink.com are not locked. A locked reader does not appear in the browser's device list.</p>
+  <p class="gap">Inkbuoy is licensed under the GNU General Public License, version 3 or later.</p>
+  <p>Based on <a href="https://github.com/crosspoint-reader/crosspoint-reader">CrossPoint Reader</a> (MIT license). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Word prediction uses <a href="https://github.com/rspeer/wordfreq">wordfreq</a> data (CC BY-SA 4.0).</p>
+</div></section>
 
-<h3>Mesh settings</h3>
-<table>
-  <tr><th>Setting</th><th>Choices</th><th>What it does</th></tr>
-  <tr><td>Check for messages</td><td>Off, every 5, 15, 30 or 60 minutes</td><td>Checks in the background while the reader is awake</td></tr>
-  <tr><td>Check while asleep</td><td>Off (default), On</td><td>Wakes from sleep at the check interval, only with a node paired and the battery at 20% or more</td></tr>
-  <tr><td>Chat text</td><td>Normal, Large</td><td>Message size in conversations (Large is the default on the X3)</td></tr>
-  <tr><td>Keyboard</td><td>Grid (default), Quick</td><td>Typing for readers that have only buttons</td></tr>
-</table>
+<section id="faq"><div class="wrap">
+  <p class="kicker">FAQ</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is Inkbuoy suitable for daily use?</summary><p>Inkbuoy is functional but still under active development. Keep a backup of the original firmware.</p></details>
+  <details><summary>My device runs CrossPoint but is not listed. Is it compatible?</summary><p>ESP32-S3 devices with Bluetooth and PSRAM are strong candidates. A device-specific build is required.</p></details>
+  <details><summary>Does the reader include a mesh radio?</summary><p>No. It connects over Bluetooth to a separate Meshtastic or MeshCore radio.</p></details>
+  <details><summary>Can one radio serve both networks?</summary><p>No. A radio runs either Meshtastic or MeshCore firmware, so each client requires its own.</p></details>
+  <details><summary>Can a phone use the same radio?</summary><p>Yes, but not at the same time over Bluetooth. The Disconnect setting releases the radio for use with a phone.</p></details>
+  <details><summary>Is an internet connection required?</summary><p>No. Wi-Fi is used only for file transfer, online catalogs, updates and clock synchronization.</p></details>
+  <details><summary>Does the reader track location?</summary><p>No. The reader has no GPS. Map positions are those shared by radios on the network.</p></details>
+</div></section>
 
-<h3>Keyboards for button-only readers</h3>
-<ul>
-  <li><strong>Grid</strong>: a QWERTY letter grid, moved with the arrow buttons.</li>
-  <li><strong>Quick</strong>: two presses per letter. The first picks a group of letters, the second picks the letter. Word suggestions appear under the text, and one press picks one.</li>
-</ul>
-<p>Word suggestions come first from recent chat messages, then from a built-in list of 10,000 English words, based on <a href="https://github.com/rspeer/wordfreq">wordfreq</a> 3.1.1 (data under CC BY-SA 4.0).</p>
-
-<h2 id="install">Install</h2>
-<p>Coming with the first release: a web page that installs Inkbuoy over a USB cable, in Chrome or Edge.</p>
-
-<h2>Open source</h2>
-<p>Inkbuoy is free software under the GNU General Public License, version 3 or later. It links a GPL TLS library (wolfSSL). It is a fork of <a href="https://github.com/crosspoint-reader/crosspoint-reader">CrossPoint Reader</a>, which is MIT licensed; that notice is kept with the code. The file <code>NOTICE.md</code> lists every linked component, its licence, and where its source is.</p>
-<p class="muted">The source code will be published with the first release.</p>
-
-<footer>
-  <p>Inkbuoy is not affiliated with Xteink, Meshtastic LLC, the MeshCore project or the CrossPoint Reader project. Meshtastic® is a registered trademark of Meshtastic LLC. Xteink is the maker of the readers named here.</p>
-</footer>
-
+<section id="family"><div class="wrap">
+  <p class="kicker">Incognati</p>
+  <h2>Related projects</h2>
+  <p class="lede">Other open projects for off-grid communication and mapping. Inkbuoy does not depend on any of them.</p>
+  <div class="cardlinks">
+    <a class="cardlink" href="https://counterbind.com/"><img class="lt" src="img/counterbind-logo.svg" alt="" width="56" height="56"><img class="dk" src="img/counterbind-logo-dark.svg" alt="" width="56" height="56"><span><strong>Counterbind</strong> <span class="exp">free software</span><br>An off-grid mesh radio messaging server for Meshtastic, MeshCore and Reticulum, used from a browser.</span></a>
+    <a class="cardlink" href="https://contournado.com/"><img src="img/contournado-logo.svg" alt="" width="56" height="56"><span><strong>Contournado</strong> <span class="exp">CC BY 4.0</span><br>Free contour lines and elevation data by administrative district. Coverage began with North America and is expanding to the entire Earth and beyond.</span></a>
+    <a class="cardlink" href="https://jinxmesh.com/"><img src="img/jinxmesh-logo.png" alt="" width="56" height="56"><span><strong>JinxMesh</strong> <span class="exp">associated</span><br>Unofficial firmware builds for mesh radios, with a browser-based flasher.</span></a>
+    <a class="cardlink" href="https://counterbind.com/loom.html"><img class="lt" src="img/loom-logo.svg" alt="" width="56" height="56"><img class="dk" src="img/loom-logo-dark.svg" alt="" width="56" height="56"><span><strong>CB Loom</strong> <span class="exp">preview</span><br>A complete Reticulum node set up from a web page. Works with Counterbind or standalone.</span></a>
+    <a class="cardlink" href="https://github.com/counterbind/counterbind-homeassistant#install"><img class="lt" src="img/counterbind-logo.svg" alt="" width="56" height="56"><img class="dk" src="img/counterbind-logo-dark.svg" alt="" width="56" height="56"><span><strong>Counterbind for Home Assistant</strong> <span class="exp">preview</span><br>Radios and nodes as Home Assistant devices, with mesh messages as events for automations.</span></a>
+    <a class="cardlink" href="https://counterbind.com/radiohead.html"><img class="lt" src="img/radiohead-logo.svg" alt="" width="56" height="56"><img class="dk" src="img/radiohead-logo-dark.svg" alt="" width="56" height="56"><span><strong>CB Radiohead</strong> <span class="exp">experimental</span><br>A Raspberry Pi image for hosting radios at the antenna, separate from the Counterbind server.</span></a>
+  </div>
+</div></section>
 </main>
+
+<footer><div class="wrap">
+  <p><a href="about/">About Incognati</a> · <a href="https://github.com/inkbuoy">GitHub</a> · <a href="mailto:incognati@incognati.com">incognati@incognati.com</a></p>
+  <p>Inkbuoy is an independent project. It is not affiliated with Xteink, Meshtastic LLC, the MeshCore project or the CrossPoint Reader project. Meshtastic® is a registered trademark of Meshtastic LLC. Other product names belong to their makers.</p>
+  <p>No cookies, trackers or third-party requests.</p>
+</div></footer>
+<div class="wrap kofi"><a class="btn go" href="https://ko-fi.com/X3U521F6CP" target="_blank" rel="noopener">Support this project on Ko-fi</a></div>
+<script>
+document.getElementById('theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+</script>
 </body>
 </html>
