@@ -3,19 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inkbuoy: e-reader firmware with off-grid messaging</title>
-<meta name="description" content="Open-source firmware for ESP32 e-ink readers, with built-in Meshtastic and MeshCore clients.">
+<title>Inkbuoy: Meshtastic and MeshCore e-reader firmware for Xteink X4 Pro and X3</title>
+<meta name="description" content="Open-source ESP32 e-reader firmware with built-in Meshtastic and MeshCore messaging. Based on CrossPoint Reader, for Xteink X4 Pro, X3 and other e-ink readers.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Incognati">
 <link rel="canonical" href="https://inkbuoy.com/">
 <meta name="theme-color" content="#0f1820">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inkbuoy">
-<meta property="og:title" content="Inkbuoy: e-reader firmware with off-grid messaging">
-<meta property="og:description" content="Open-source firmware for ESP32 e-ink readers, with built-in Meshtastic and MeshCore clients.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Inkbuoy: Meshtastic and MeshCore e-reader firmware for Xteink X4 Pro and X3">
+<meta property="og:description" content="Open-source ESP32 e-reader firmware with built-in Meshtastic and MeshCore messaging. Based on CrossPoint Reader, for Xteink X4 Pro, X3 and other e-ink readers.">
 <meta property="og:url" content="https://inkbuoy.com/">
 <meta property="og:image" content="https://inkbuoy.com/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inkbuoy e-reader firmware shown on two e-ink readers, with the home screen and a mesh chat">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inkbuoy: Meshtastic and MeshCore e-reader firmware for Xteink X4 Pro and X3">
+<meta name="twitter:description" content="Open-source ESP32 e-reader firmware with built-in Meshtastic and MeshCore messaging. Based on CrossPoint Reader, for Xteink X4 Pro, X3 and other e-ink readers.">
+<meta name="twitter:image" content="https://inkbuoy.com/img/og.png">
+<meta name="twitter:image:alt" content="Inkbuoy e-reader firmware shown on two e-ink readers, with the home screen and a mesh chat">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://incognati.com/#org",
+   "name": "Incognati",
+   "url": "https://incognati.com/",
+   "email": "incognati@incognati.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://inkbuoy.com/#website",
+   "name": "Inkbuoy",
+   "url": "https://inkbuoy.com/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://incognati.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://inkbuoy.com/#software",
+   "name": "Inkbuoy",
+   "url": "https://inkbuoy.com/",
+   "description": "Open-source ESP32 e-reader firmware with built-in Meshtastic and MeshCore messaging. Based on CrossPoint Reader, for Xteink X4 Pro, X3 and other e-ink readers.",
+   "applicationCategory": "UtilitiesApplication",
+   "applicationSubCategory": "E-reader firmware",
+   "operatingSystem": "ESP32-S3, ESP32-C3",
+   "isAccessibleForFree": true,
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "isBasedOn": "https://github.com/crosspoint-reader/crosspoint-reader",
+   "image": "https://inkbuoy.com/img/og.png",
+   "screenshot": [
+    "https://inkbuoy.com/img/home.png",
+    "https://inkbuoy.com/img/meshcore.png",
+    "https://inkbuoy.com/img/nodes.png",
+    "https://inkbuoy.com/img/map.png",
+    "https://inkbuoy.com/img/book.png"
+   ],
+   "publisher": {
+    "@id": "https://incognati.com/#org"
+   },
+   "featureList": [
+    "EPUB, XTC and plain text reader",
+    "Meshtastic client over Bluetooth",
+    "MeshCore client over Bluetooth",
+    "Offline node map",
+    "Background message checks",
+    "OPDS, Calibre and WebDAV file transfer",
+    "Custom fonts and themes",
+    "Night mode"
+   ],
+   "keywords": "Meshtastic e-reader, MeshCore client, Xteink X4 Pro firmware, Xteink X3 firmware, CrossPoint Reader fork, ESP32 e-ink firmware, LoRa mesh messenger, off-grid messaging, open-source e-reader"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://inkbuoy.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Inkbuoy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Inkbuoy is free, open-source firmware that replaces the original software on ESP32 e-ink readers such as the Xteink X4 Pro. It adds Meshtastic and MeshCore messaging to a full e-reader."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can an e-reader be used with Meshtastic?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. With Inkbuoy, an e-reader connects over Bluetooth to a Meshtastic radio and shows channels, direct messages, nodes and, on devices with PSRAM, a map."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Inkbuoy work with MeshCore?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A separate client connects to a MeshCore radio running companion firmware with Bluetooth, and supports channels, direct messages and contacts."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Inkbuoy differ from CrossPoint Reader?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Inkbuoy is based on CrossPoint Reader and keeps its reading features. It adds the Meshtastic and MeshCore clients, background message checks, an offline map and its own themes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Inkbuoy suitable for daily use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Inkbuoy is functional but still under active development. Keep a backup of the original firmware."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "My device runs CrossPoint but is not listed. Is it compatible?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ESP32-S3 devices with Bluetooth and PSRAM are strong candidates. A device-specific build is required."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the reader include a mesh radio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It connects over Bluetooth to a separate Meshtastic or MeshCore radio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can one radio serve both networks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A radio runs either Meshtastic or MeshCore firmware, so each client requires its own."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a phone use the same radio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, but not at the same time over Bluetooth. The Disconnect setting releases the radio for use with a phone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is an internet connection required?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Wi-Fi is used only for file transfer, online catalogs, updates and clock synchronization."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the reader track location?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The reader has no GPS. Map positions are those shared by radios on the network."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="inkbuoy-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
@@ -31,14 +192,14 @@
 <div class="mast"><div class="wrap hero">
   <div>
     <h1>E-reader firmware <span>with off&#8209;grid messaging</span></h1>
-    <p>Inkbuoy is open-source firmware for ESP32 e-ink readers. It combines a full-featured e-reader with native Meshtastic and MeshCore clients.</p>
-    <p>The reader pairs with a mesh radio over Bluetooth. Messaging requires no phone, account or internet connection.</p>
+    <p>Inkbuoy is open-source firmware for ESP32 e-ink readers, including the Xteink X4 Pro and X3. It combines a full-featured EPUB reader with native Meshtastic and MeshCore clients.</p>
+    <p>The reader pairs with a LoRa mesh radio over Bluetooth. Messaging requires no phone, account or internet connection.</p>
     <div class="cta"><a class="btn go" href="#install">Installation</a><a class="btn" href="#readers">Supported devices</a></div>
     <div class="status">v0.8 · in final testing</div>
   </div>
   <div class="pair">
-    <div class="device"><img src="img/home.png" width="480" height="800" alt="Inkbuoy home screen: Moby-Dick in progress, then Read, Meshtastic, MeshCore and Settings"></div>
-    <div class="device"><img src="img/chat.png" width="480" height="800" alt="A MeshCore direct chat with delivered messages"></div>
+    <div class="device"><img src="img/home.png" width="480" height="800" alt="Inkbuoy home screen on an Xteink X4 Pro e-reader, with Read, Meshtastic, MeshCore and Settings"></div>
+    <div class="device"><img src="img/chat.png" width="480" height="800" alt="MeshCore direct messages on an e-ink reader running Inkbuoy"></div>
   </div>
 </div></div>
 
@@ -47,16 +208,16 @@
   <h2>Designed for e-ink</h2>
   <p class="lede">High-contrast, list-based screens that work with touch or buttons. Shown on the Xteink X4 Pro with sample data.</p>
   <div class="shots">
-    <figure><img src="img/book.png" width="480" height="800" loading="lazy" alt="A page of Moby-Dick"><figcaption><b>Reader</b>EPUB with custom fonts</figcaption></figure>
-    <figure><img src="img/meshcore.png" width="480" height="800" loading="lazy" alt="MeshCore screen with channels and a direct chat"><figcaption><b>MeshCore</b>Channels, messages, contacts</figcaption></figure>
-    <figure><img src="img/nodes.png" width="480" height="800" loading="lazy" alt="List of Meshtastic nodes with distance and when they were heard"><figcaption><b>Meshtastic nodes</b>Last heard, hops and distance</figcaption></figure>
-    <figure><img src="img/map.png" width="480" height="800" loading="lazy" alt="Map with shorelines and node positions"><figcaption><b>Map</b>Offline shorelines and nodes</figcaption></figure>
+    <figure><img src="img/book.png" width="480" height="800" loading="lazy" alt="EPUB book page in the Inkbuoy e-reader"><figcaption><b>Reader</b>EPUB with custom fonts</figcaption></figure>
+    <figure><img src="img/meshcore.png" width="480" height="800" loading="lazy" alt="Inkbuoy MeshCore client with channels, direct messages and contacts"><figcaption><b>MeshCore</b>Channels, messages, contacts</figcaption></figure>
+    <figure><img src="img/nodes.png" width="480" height="800" loading="lazy" alt="Meshtastic node list on an e-ink reader, with distance, hops and last heard"><figcaption><b>Meshtastic nodes</b>Last heard, hops and distance</figcaption></figure>
+    <figure><img src="img/map.png" width="480" height="800" loading="lazy" alt="Offline Meshtastic node map on an e-ink reader"><figcaption><b>Map</b>Offline shorelines and nodes</figcaption></figure>
   </div>
 </div></section>
 
 <section id="reading"><div class="wrap">
   <p class="kicker">Reading</p>
-  <h2>A complete e-reader</h2>
+  <h2>A complete EPUB reader</h2>
   <p class="lede">Inkbuoy is based on CrossPoint Reader and retains its full reading feature set.</p>
   <div class="cols">
     <div><h3>Formats and library</h3><p>EPUB, XTC and plain text from the SD card, browsed by folder or through a library sorted by title, author or date.</p></div>
@@ -70,8 +231,8 @@
 
 <section id="mesh"><div class="wrap">
   <p class="kicker">Messaging</p>
-  <h2>Meshtastic and MeshCore</h2>
-  <p class="lede">Each network has a dedicated client. The two protocols are not interoperable, so each client pairs with its own radio. Either can be hidden if unused.</p>
+  <h2>Meshtastic and MeshCore clients for e-ink</h2>
+  <p class="lede">Inkbuoy sends and receives text messages over LoRa mesh networks through a paired radio. Each network has a dedicated client. The two protocols are not interoperable, so each client pairs with its own radio. Either can be hidden if unused.</p>
   <div class="table"><table class="cmp">
     <thead><tr><th></th><th>Meshtastic</th><th>MeshCore</th></tr></thead>
     <tbody>
@@ -99,20 +260,20 @@
 
 <section id="themes"><div class="wrap">
   <p class="kicker">Themes</p>
-  <h2>Three built-in themes</h2>
+  <h2>Three built-in e-reader themes</h2>
   <p class="lede">Each includes a night mode. Standard CrossPoint themes are also supported.</p>
   <div class="shots">
-    <figure><img src="img/home.png" width="480" height="800" loading="lazy" alt="Waterline theme home screen"><figcaption><b>Waterline</b>Default theme</figcaption></figure>
-    <figure><img src="img/chart.png" width="480" height="800" loading="lazy" alt="Chart theme home screen with a compass rose"><figcaption><b>Chart</b>Nautical chart styling</figcaption></figure>
-    <figure><img src="img/lantern.png" width="480" height="800" loading="lazy" alt="Lantern theme home screen with a lit buoy"><figcaption><b>Lantern</b>High-contrast header</figcaption></figure>
-    <figure><img src="img/night.png" width="480" height="800" loading="lazy" alt="Waterline theme in night mode"><figcaption><b>Night mode</b>Available in all themes</figcaption></figure>
+    <figure><img src="img/home.png" width="480" height="800" loading="lazy" alt="Inkbuoy Waterline e-reader theme"><figcaption><b>Waterline</b>Default theme</figcaption></figure>
+    <figure><img src="img/chart.png" width="480" height="800" loading="lazy" alt="Inkbuoy Chart e-reader theme with nautical styling"><figcaption><b>Chart</b>Nautical chart styling</figcaption></figure>
+    <figure><img src="img/lantern.png" width="480" height="800" loading="lazy" alt="Inkbuoy Lantern e-reader theme with a lit buoy"><figcaption><b>Lantern</b>High-contrast header</figcaption></figure>
+    <figure><img src="img/night.png" width="480" height="800" loading="lazy" alt="Inkbuoy night mode, white text on black e-ink"><figcaption><b>Night mode</b>Available in all themes</figcaption></figure>
   </div>
 </div></section>
 
 <section id="readers"><div class="wrap">
   <p class="kicker">Hardware</p>
-  <h2>Device support</h2>
-  <p class="lede">Inkbuoy is designed to run on any capable device supported by CrossPoint Reader. Display, input, storage and power are handled by the FreeInk SDK, and the mesh clients depend only on Bluetooth and available memory, so porting requires little device-specific code.</p>
+  <h2>Supported ESP32 e-readers</h2>
+  <p class="lede">Inkbuoy is a CrossPoint Reader fork, designed to run on any capable device CrossPoint supports. Display, input, storage and power are handled by the FreeInk SDK, and the mesh clients depend only on Bluetooth and available memory, so porting requires little device-specific code.</p>
   <div class="table"><table class="cmp">
     <thead><tr><th>Device</th><th>Status in v0.8</th><th>Notes</th></tr></thead>
     <tbody>
@@ -167,6 +328,10 @@
 <section id="faq"><div class="wrap">
   <p class="kicker">FAQ</p>
   <h2>Frequently asked questions</h2>
+  <details><summary>What is Inkbuoy?</summary><p>Inkbuoy is free, open-source firmware that replaces the original software on ESP32 e-ink readers such as the Xteink X4 Pro. It adds Meshtastic and MeshCore messaging to a full e-reader.</p></details>
+  <details><summary>Can an e-reader be used with Meshtastic?</summary><p>Yes. With Inkbuoy, an e-reader connects over Bluetooth to a Meshtastic radio and shows channels, direct messages, nodes and, on devices with PSRAM, a map.</p></details>
+  <details><summary>Does Inkbuoy work with MeshCore?</summary><p>Yes. A separate client connects to a MeshCore radio running companion firmware with Bluetooth, and supports channels, direct messages and contacts.</p></details>
+  <details><summary>How does Inkbuoy differ from CrossPoint Reader?</summary><p>Inkbuoy is based on CrossPoint Reader and keeps its reading features. It adds the Meshtastic and MeshCore clients, background message checks, an offline map and its own themes.</p></details>
   <details><summary>Is Inkbuoy suitable for daily use?</summary><p>Inkbuoy is functional but still under active development. Keep a backup of the original firmware.</p></details>
   <details><summary>My device runs CrossPoint but is not listed. Is it compatible?</summary><p>ESP32-S3 devices with Bluetooth and PSRAM are strong candidates. A device-specific build is required.</p></details>
   <details><summary>Does the reader include a mesh radio?</summary><p>No. It connects over Bluetooth to a separate Meshtastic or MeshCore radio.</p></details>
