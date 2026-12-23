@@ -63,7 +63,8 @@
     "https://inkbuoy.com/img/meshcore.png",
     "https://inkbuoy.com/img/nodes.png",
     "https://inkbuoy.com/img/map.png",
-    "https://inkbuoy.com/img/book.png"
+    "https://inkbuoy.com/img/book.png",
+    "https://inkbuoy.com/img/flipper.png"
    ],
    "publisher": {
     "@id": "https://incognati.com/#org"
@@ -105,7 +106,15 @@
      "name": "Does Inkbuoy work with MeshCore?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. A separate client connects to a MeshCore radio running companion firmware with Bluetooth, and supports channels, direct messages and contacts."
+      "text": "Yes. A separate client connects to a MeshCore radio running companion firmware with Bluetooth, and supports channels, direct messages and contacts. In v0.85, public channel messages have been tested with a real radio; the other functions have been tested on a computer only."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Inkbuoy work with the Flipper Zero?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on the Xteink X4 Pro. The reader shows the Flipper Zero's screen and buttons over Bluetooth and copies files from its card. Nothing is installed on the Flipper."
      }
     },
     {
@@ -184,7 +193,7 @@
 <body>
 <header class="mast"><div class="wrap bar">
   <a class="brand" href="#top" aria-label="Inkbuoy"><img src="inkbuoy-logo.svg" alt=""><span>Ink<b>buoy</b></span></a>
-  <nav aria-label="Sections"><a href="#reading">Reading</a><a href="#mesh">Messaging</a><a href="#themes">Themes</a><a href="#readers">Devices</a><a href="#roadmap">Roadmap</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="about/">About</a></nav>
+  <nav aria-label="Sections"><a href="#reading">Reading</a><a href="#mesh">Messaging</a><a href="#flipper">Flipper</a><a href="#themes">Themes</a><a href="#readers">Devices</a><a href="#roadmap">Roadmap</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="about/">About</a></nav>
   <button id="theme" type="button">Light/dark</button>
 </div></header>
 
@@ -195,10 +204,10 @@
     <p>Inkbuoy is open-source firmware for ESP32 e-ink readers, including the Xteink X4 Pro and X3. It combines a full-featured EPUB reader with native Meshtastic and MeshCore clients.</p>
     <p>The reader pairs with a LoRa mesh radio over Bluetooth. Messaging requires no phone, account or internet connection.</p>
     <div class="cta"><a class="btn go" href="#install">Installation</a><a class="btn" href="#readers">Supported devices</a></div>
-    <div class="status">v0.8 · in final testing</div>
+    <div class="status">v0.85 · in final testing</div>
   </div>
   <div class="pair">
-    <div class="device"><img src="img/home.png" width="480" height="800" alt="Inkbuoy home screen on an Xteink X4 Pro e-reader, with Read, Meshtastic, MeshCore and Settings"></div>
+    <div class="device"><img src="img/home.png" width="480" height="800" alt="Inkbuoy home screen on an Xteink X4 Pro e-reader in the Lantern theme, with Read, Meshtastic, MeshCore, Flipper Zero and Settings"></div>
     <div class="device"><img src="img/chat.png" width="480" height="800" alt="MeshCore direct messages on an e-ink reader running Inkbuoy"></div>
   </div>
 </div></div>
@@ -206,7 +215,7 @@
 <section id="screens"><div class="wrap">
   <p class="kicker">Interface</p>
   <h2>Designed for e-ink</h2>
-  <p class="lede">High-contrast, list-based screens that work with touch or buttons. Shown on the Xteink X4 Pro with sample data.</p>
+  <p class="lede">High-contrast, list-based screens that work with touch or buttons. Shown on the Xteink X4 Pro in the Lantern theme with night mode, with sample data.</p>
   <div class="shots">
     <figure><img src="img/book.png" width="480" height="800" loading="lazy" alt="EPUB book page in the Inkbuoy e-reader"><figcaption><b>Reader</b>EPUB with custom fonts</figcaption></figure>
     <figure><img src="img/meshcore.png" width="480" height="800" loading="lazy" alt="Inkbuoy MeshCore client with channels, direct messages and contacts"><figcaption><b>MeshCore</b>Channels, messages, contacts</figcaption></figure>
@@ -258,15 +267,31 @@
 <i>08:30:15</i> <s>done</s>  bluetooth off, next check 08:45</pre>
 </div></section>
 
+<section id="flipper"><div class="wrap">
+  <p class="kicker">Flipper Zero</p>
+  <h2>A larger screen for the Flipper Zero</h2>
+  <p class="lede">New in v0.85, on the Xteink X4 Pro. The reader shows the Flipper's screen three times larger, with its six buttons below, and copies files from the Flipper's card. Nothing is installed on the Flipper.</p>
+  <div class="shots">
+    <figure><img src="img/flipper.png" width="480" height="800" loading="lazy" alt="Flipper Zero screen and buttons shown on an e-ink reader running Inkbuoy"><figcaption><b>Remote</b>Screen and six buttons</figcaption></figure>
+    <figure><img src="img/flipper-files.png" width="480" height="800" loading="lazy" alt="Files on a Flipper Zero listed on an e-ink reader, with one file copied to the reader"><figcaption><b>Files</b>Copy captures to the reader</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>Remote control</h3><p>Uses the same Bluetooth remote control as the Flipper's phone app. Works with the stock firmware, Momentum, Unleashed and RogueMaster. Pairing is needed once.</p></div>
+    <div><h3>File copies</h3><p>Browse the folders on the Flipper's card and tap a file to copy it to the reader's SD card. Measured at about 12 KB/s; a file can be 2 MB at most. Nothing is written to the Flipper.</p></div>
+    <div><h3>Limits</h3><p>The e-paper screen is slow, so this is for menus, not animations or games. Mesh messages are not checked while the Flipper is connected.</p></div>
+  </div>
+  <p class="note">Off by default: turn on Settings &gt; Display &gt; Flipper Zero on Home. Pairing, the screen and file copies were tested with a real Flipper Zero; the rest on a computer.</p>
+</div></section>
+
 <section id="themes"><div class="wrap">
   <p class="kicker">Themes</p>
   <h2>Three built-in e-reader themes</h2>
   <p class="lede">Each includes a night mode. Standard CrossPoint themes are also supported.</p>
   <div class="shots">
-    <figure><img src="img/home.png" width="480" height="800" loading="lazy" alt="Inkbuoy Waterline e-reader theme"><figcaption><b>Waterline</b>Default theme</figcaption></figure>
+    <figure><img src="img/waterline.png" width="480" height="800" loading="lazy" alt="Inkbuoy Waterline e-reader theme"><figcaption><b>Waterline</b>Default theme</figcaption></figure>
     <figure><img src="img/chart.png" width="480" height="800" loading="lazy" alt="Inkbuoy Chart e-reader theme with nautical styling"><figcaption><b>Chart</b>Nautical chart styling</figcaption></figure>
     <figure><img src="img/lantern.png" width="480" height="800" loading="lazy" alt="Inkbuoy Lantern e-reader theme with a lit buoy"><figcaption><b>Lantern</b>High-contrast header</figcaption></figure>
-    <figure><img src="img/night.png" width="480" height="800" loading="lazy" alt="Inkbuoy night mode, white text on black e-ink"><figcaption><b>Night mode</b>Available in all themes</figcaption></figure>
+    <figure><img src="img/night.png" width="480" height="800" loading="lazy" alt="Inkbuoy Lantern theme in night mode, white text on black e-ink"><figcaption><b>Night mode</b>Lantern shown; available in all themes</figcaption></figure>
   </div>
 </div></section>
 
@@ -275,7 +300,7 @@
   <h2>Supported ESP32 e-readers</h2>
   <p class="lede">Inkbuoy is a CrossPoint Reader fork, designed to run on any capable device CrossPoint supports. Display, input, storage and power are handled by the FreeInk SDK, and the mesh clients depend only on Bluetooth and available memory, so porting requires little device-specific code.</p>
   <div class="table"><table class="cmp">
-    <thead><tr><th>Device</th><th>Status in v0.8</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Device</th><th>Status in v0.85</th><th>Notes</th></tr></thead>
     <tbody>
       <tr><th>Xteink X4 Pro</th><td data-l="Status"><span class="yes">Supported</span></td><td data-l="Notes">Primary development device. Full feature set, including the map.</td></tr>
       <tr><th>Xteink X3</th><td data-l="Status"><span class="part">Experimental</span></td><td data-l="Notes">No map; reduced node and contact list sizes.</td></tr>
@@ -304,20 +329,20 @@
   <div class="table"><table class="cmp">
     <thead><tr><th>Release</th><th>Focus</th><th>Scope</th></tr></thead>
     <tbody>
-      <tr><th>v0.8</th><td data-l="Focus"><span class="yes">Initial release</span></td><td data-l="Scope">Reader, Meshtastic and MeshCore clients, MeshCore room login, themes and background checks on the X4 Pro. Experimental builds for other devices.</td></tr>
+      <tr><th>v0.85</th><td data-l="Focus"><span class="yes">Initial release</span></td><td data-l="Scope">Reader, Meshtastic and MeshCore clients, MeshCore room login, themes and background checks on the X4 Pro. A remote screen and file copies for the Flipper Zero on the X4 Pro. Experimental builds for other devices.</td></tr>
       <tr><th>v0.9</th><td data-l="Focus">Stability</td><td data-l="Scope">Fixes from field use, battery measurements and memory optimization. Full support for the X3.</td></tr>
-      <tr><th>v1.0</th><td data-l="Focus">Daily use</td><td data-l="Scope">Proven long-term stability. Choice of Meshtastic or MeshCore at installation on the X3 and X4.</td></tr>
+      <tr><th>v1.0</th><td data-l="Focus">Daily use</td><td data-l="Scope">Proven long-term stability. The X3 and X4 ask which mesh network you use the first time Home opens; one build has both apps.</td></tr>
       <tr><th>After 1.0</th><td data-l="Focus">Device support</td><td data-l="Scope">Validation of experimental devices, followed by builds for LilyGo, M5Stack PaperS3, Waveshare and OnePage.</td></tr>
       <tr><th>After 1.0</th><td data-l="Focus">Messaging</td><td data-l="Scope">Joining MeshCore channels from the reader, and MeshCore contacts on the map.</td></tr>
-      <tr><th>Exploratory</th><td data-l="Focus">Companion tools</td><td data-l="Scope">Companion display for other Bluetooth devices, such as the Flipper Zero.</td></tr>
+      <tr><th>Exploratory</th><td data-l="Focus">Companion tools</td><td data-l="Scope">Showing mesh messages on the Flipper Zero, and companion displays for other Bluetooth devices.</td></tr>
     </tbody>
   </table></div>
 </div></section>
 
 <section id="install"><div class="wrap text">
   <p class="kicker">Installation</p>
-  <h2>First release: v0.8</h2>
-  <p>v0.8 is in final testing. Firmware, source code and a web installer will be published here with the release.</p>
+  <h2>First release: v0.85</h2>
+  <p>v0.85 is in final testing. Firmware, source code and a web installer will be published here with the release.</p>
   <p>The web installer will support the X4 Pro and requires Chrome or Edge on a computer and a USB data cable. It identifies the connected device before writing and can back up the existing firmware. SD card contents are not modified.</p>
   <p>Firmware for other devices will be available as release downloads.</p>
   <p class="note"><b>Do not install on a USB-locked reader.</b> Some Xteink readers sold by third-party retailers have USB flashing locked. Installing firmware other than CrossPoint or CrossInk can lock the device again, possibly permanently. Readers purchased from xteink.com are not locked. A locked reader does not appear in the browser's device list.</p>
@@ -330,10 +355,11 @@
   <h2>Frequently asked questions</h2>
   <details><summary>What is Inkbuoy?</summary><p>Inkbuoy is free, open-source firmware that replaces the original software on ESP32 e-ink readers such as the Xteink X4 Pro. It adds Meshtastic and MeshCore messaging to a full e-reader.</p></details>
   <details><summary>Can an e-reader be used with Meshtastic?</summary><p>Yes. With Inkbuoy, an e-reader connects over Bluetooth to a Meshtastic radio and shows channels, direct messages, nodes and, on devices with PSRAM, a map.</p></details>
-  <details><summary>Does Inkbuoy work with MeshCore?</summary><p>Yes. A separate client connects to a MeshCore radio running companion firmware with Bluetooth, and supports channels, direct messages and contacts.</p></details>
+  <details><summary>Does Inkbuoy work with MeshCore?</summary><p>Yes. A separate client connects to a MeshCore radio running companion firmware with Bluetooth, and supports channels, direct messages and contacts. In v0.85, public channel messages have been tested with a real radio; the other functions have been tested on a computer only.</p></details>
   <details><summary>How does Inkbuoy differ from CrossPoint Reader?</summary><p>Inkbuoy is based on CrossPoint Reader and keeps its reading features. It adds the Meshtastic and MeshCore clients, background message checks, an offline map and its own themes.</p></details>
   <details><summary>Is Inkbuoy suitable for daily use?</summary><p>Inkbuoy is functional but still under active development. Keep a backup of the original firmware.</p></details>
   <details><summary>My device runs CrossPoint but is not listed. Is it compatible?</summary><p>ESP32-S3 devices with Bluetooth and PSRAM are strong candidates. A device-specific build is required.</p></details>
+  <details><summary>Does Inkbuoy work with the Flipper Zero?</summary><p>Yes, on the Xteink X4 Pro. The reader shows the Flipper Zero's screen and buttons over Bluetooth and copies files from its card. Nothing is installed on the Flipper.</p></details>
   <details><summary>Does the reader include a mesh radio?</summary><p>No. It connects over Bluetooth to a separate Meshtastic or MeshCore radio.</p></details>
   <details><summary>Can one radio serve both networks?</summary><p>No. A radio runs either Meshtastic or MeshCore firmware, so each client requires its own.</p></details>
   <details><summary>Can a phone use the same radio?</summary><p>Yes, but not at the same time over Bluetooth. The Disconnect setting releases the radio for use with a phone.</p></details>
