@@ -1,0 +1,22 @@
+# Inkbuoy
+
+> Inkbuoy is free, open-source firmware (GPL-3.0-or-later) for ESP32 e-ink readers such as the Xteink X4 Pro. It is based on CrossPoint Reader and adds Meshtastic and MeshCore messaging over Bluetooth, an offline node map and a Flipper Zero remote screen.
+
+Current version: v0.8.5, in final testing. Firmware, source code and a web installer are not yet published.
+The Xteink X4 Pro is the supported device. Builds for the Xteink X3, X4 and other ESP32 readers are experimental.
+The reader has no LoRa radio: it pairs over Bluetooth with a separate Meshtastic or MeshCore node.
+Inkbuoy is an independent project of Incognati. It is not affiliated with Xteink, Meshtastic LLC, the MeshCore project, Flipper Devices Inc. or the CrossPoint Reader project.
+
+## Pages
+
+- [Inkbuoy](https://inkbuoy.com/): overview, features, supported devices, roadmap, installation and FAQ
+- [Meshtastic on an e-reader](https://inkbuoy.com/meshtastic-e-reader/): messages, node list, offline map, node settings, background checks
+- [MeshCore on an e-reader](https://inkbuoy.com/meshcore-e-reader/): pairing, channels, direct messages, contacts, rooms, radio presets
+- [Flipper Zero remote screen](https://inkbuoy.com/flipper-zero/): set-up, remote control, file copies, limits
+- [Xteink X4 Pro firmware](https://inkbuoy.com/xteink-x4-pro/): what the X4 Pro gets, comparison with the X3 and X4, installation
+- [About](https://inkbuoy.com/about/): Incognati and its other projects
+
+## Contact
+
+- incognati@incognati.com
+- https://github.com/inkbuoy

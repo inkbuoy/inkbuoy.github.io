@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xteink X4 Pro custom firmware: Inkbuoy e-reader with mesh messaging</title>
+<meta name="description" content="Inkbuoy is open-source custom firmware for the Xteink X4 Pro e-reader: an EPUB reader plus Meshtastic, MeshCore, an offline map and a Flipper Zero remote.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Incognati">
+<link rel="canonical" href="https://inkbuoy.com/xteink-x4-pro/">
+<meta name="theme-color" content="#0f1820">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Inkbuoy">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Xteink X4 Pro custom firmware: Inkbuoy e-reader with mesh messaging">
+<meta property="og:description" content="Inkbuoy is open-source custom firmware for the Xteink X4 Pro e-reader: an EPUB reader plus Meshtastic, MeshCore, an offline map and a Flipper Zero remote.">
+<meta property="og:url" content="https://inkbuoy.com/xteink-x4-pro/">
+<meta property="og:image" content="https://inkbuoy.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inkbuoy e-reader firmware shown on two e-ink readers, with the home screen and a mesh chat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Xteink X4 Pro custom firmware: Inkbuoy e-reader with mesh messaging">
+<meta name="twitter:description" content="Inkbuoy is open-source custom firmware for the Xteink X4 Pro e-reader: an EPUB reader plus Meshtastic, MeshCore, an offline map and a Flipper Zero remote.">
+<meta name="twitter:image" content="https://inkbuoy.com/img/og.png">
+<meta name="twitter:image:alt" content="Inkbuoy e-reader firmware shown on two e-ink readers, with the home screen and a mesh chat">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://incognati.com/#org",
+   "name": "Incognati",
+   "url": "https://incognati.com/",
+   "email": "incognati@incognati.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://inkbuoy.com/#website",
+   "name": "Inkbuoy",
+   "url": "https://inkbuoy.com/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://incognati.com/#org"
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://inkbuoy.com/xteink-x4-pro/#article",
+   "headline": "Custom firmware for the Xteink X4 Pro",
+   "name": "Xteink X4 Pro custom firmware: Inkbuoy e-reader with mesh messaging",
+   "description": "Inkbuoy is open-source custom firmware for the Xteink X4 Pro e-reader: an EPUB reader plus Meshtastic, MeshCore, an offline map and a Flipper Zero remote.",
+   "url": "https://inkbuoy.com/xteink-x4-pro/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "image": [
+    "https://inkbuoy.com/img/home.png",
+    "https://inkbuoy.com/img/book.png",
+    "https://inkbuoy.com/img/waterline.png",
+    "https://inkbuoy.com/img/map.png"
+   ],
+   "author": {
+    "@id": "https://incognati.com/#org"
+   },
+   "publisher": {
+    "@id": "https://incognati.com/#org"
+   },
+   "isPartOf": {
+    "@id": "https://inkbuoy.com/#website"
+   },
+   "about": {
+    "@id": "https://inkbuoy.com/#software"
+   },
+   "mainEntityOfPage": "https://inkbuoy.com/xteink-x4-pro/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inkbuoy",
+     "item": "https://inkbuoy.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Xteink X4 Pro firmware",
+     "item": "https://inkbuoy.com/xteink-x4-pro/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://inkbuoy.com/xteink-x4-pro/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Inkbuoy an official Xteink firmware?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Inkbuoy is an independent open-source project, based on CrossPoint Reader. It is not affiliated with Xteink."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does installing Inkbuoy erase my books?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The installer writes the reader's internal flash only. The SD card, with books, settings and messages, is not changed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I go back to the original firmware?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The web installer can save a backup of the existing firmware before it writes. Keep that backup: it is what you need to return to the original software."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between the Xteink X4 and the X4 Pro for Inkbuoy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The X4 Pro has an ESP32-S3 with extra memory and gets every feature. The X4 shares the X3 build: no map, no Flipper Zero remote and shorter contact lists, and it is experimental."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the X4 Pro need a separate radio for mesh messaging?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The reader has Bluetooth and Wi-Fi but no LoRa radio. It pairs with a Meshtastic or MeshCore node."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do CrossPoint Reader features still work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Inkbuoy keeps the CrossPoint reader, including the Calibre plugin, OPDS catalogs and reading sync."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../inkbuoy-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../#top" aria-label="Inkbuoy"><img src="../inkbuoy-logo.svg" alt=""><span>Ink<b>buoy</b></span></a>
+  <nav aria-label="Sections"><a href="../#reading">Reading</a><a href="../#mesh">Messaging</a><a href="../#flipper">Flipper</a><a href="../#themes">Themes</a><a href="../#readers">Devices</a><a href="../#roadmap">Roadmap</a><a href="../#install">Install</a><a href="../#faq">FAQ</a><a href="../about/">About</a></nav>
+  <button id="theme" type="button">Light/dark</button>
+</div></header>
+
+<main id="top">
+<div class="mast"><div class="wrap title"><h1>Custom firmware for the Xteink X4 Pro</h1><p>The Xteink X4 Pro is the main device for Inkbuoy and the only one that is fully supported. It gets every feature: the EPUB reader, both mesh clients, the offline map and the Flipper Zero remote.</p></div></div>
+<section><div class="wrap">
+  <p class="kicker"><a href="../">Inkbuoy</a> v0.8.5 · screens shown with sample data</p>
+  <div class="shots">
+    <figure><img src="../img/home.png" width="480" height="800" loading="lazy" decoding="async" alt="Inkbuoy home screen on an Xteink X4 Pro in the Lantern theme with night mode"><figcaption><b>Home</b>Lantern theme, night mode</figcaption></figure>
+    <figure><img src="../img/book.png" width="480" height="800" loading="lazy" decoding="async" alt="EPUB book page on an Xteink X4 Pro running Inkbuoy firmware"><figcaption><b>Reader</b>EPUB with custom fonts</figcaption></figure>
+    <figure><img src="../img/waterline.png" width="480" height="800" loading="lazy" decoding="async" alt="Inkbuoy Waterline theme on an Xteink X4 Pro"><figcaption><b>Waterline</b>The default theme</figcaption></figure>
+    <figure><img src="../img/map.png" width="480" height="800" loading="lazy" decoding="async" alt="Offline mesh node map on an Xteink X4 Pro"><figcaption><b>Map</b>Needs the X4 Pro's extra memory</figcaption></figure>
+  </div>
+</div></section>
+<section><div class="wrap text">
+  <h2>What Inkbuoy adds</h2>
+  <ul>
+    <li><strong>Reading.</strong> Inkbuoy is based on CrossPoint Reader and keeps its reader: EPUB, XTC and plain text, bookmarks, highlights, an offline dictionary, custom fonts, and file transfer by browser, WebDAV, Calibre and OPDS. The X4 Pro also has a USB drive mode.</li>
+    <li><strong><a href="../meshtastic-e-reader/">Meshtastic</a>.</strong> Channels, direct messages, node list, node settings and an offline map, through a Meshtastic node paired over Bluetooth.</li>
+    <li><strong><a href="../meshcore-e-reader/">MeshCore</a>.</strong> Channels, direct messages, contacts, rooms and radio settings, through a MeshCore node.</li>
+    <li><strong><a href="../flipper-zero/">Flipper Zero remote</a>.</strong> The Flipper's screen and buttons on the reader, and file copies from its card.</li>
+    <li><strong>Themes.</strong> Waterline, Chart and Lantern, each with a night mode. The standard CrossPoint themes work too.</li>
+  </ul>
+
+  <h2>Why the X4 Pro</h2>
+  <p>The X4 Pro has an ESP32-S3 with 8 MB of extra memory (PSRAM) and 16 MB of flash, a touch screen and buttons. The extra memory is what makes the map and the longer node and contact lists possible. The X3 and X4 use an ESP32-C3 with much less memory.</p>
+  <div class="table"><table class="cmp">
+    <thead><tr><th></th><th>Xteink X4 Pro</th><th>Xteink X3 and X4</th></tr></thead>
+    <tbody>
+      <tr><th>Status in v0.8.5</th><td data-l="X4 Pro"><span class="yes">Supported</span></td><td data-l="X3 and X4"><span class="part">Experimental</span></td></tr>
+      <tr><th>Processor</th><td data-l="X4 Pro">ESP32-S3 with PSRAM</td><td data-l="X3 and X4">ESP32-C3, no PSRAM</td></tr>
+      <tr><th>Meshtastic and MeshCore</th><td data-l="X4 Pro">Both on the home screen</td><td data-l="X3 and X4">Both; the reader asks once which to show</td></tr>
+      <tr><th>Offline map</th><td data-l="X4 Pro">Yes</td><td data-l="X3 and X4">No</td></tr>
+      <tr><th>MeshCore contacts</th><td data-l="X4 Pro">Up to 350</td><td data-l="X3 and X4">Up to 100</td></tr>
+      <tr><th>Flipper Zero remote</th><td data-l="X4 Pro">Yes</td><td data-l="X3 and X4">No</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Installation</h2>
+  <p>v0.8.5 is in final testing. Firmware, source code and a web installer will be published on <a href="../#install">the Inkbuoy page</a> with the release. The web installer needs Chrome or Edge on a computer and a USB data cable. It identifies the connected device before writing and can back up the existing firmware. The SD card is not changed.</p>
+  <p class="note"><b>Do not install on a USB-locked reader.</b> Some Xteink readers sold by third-party retailers have USB flashing locked. Installing firmware other than CrossPoint or CrossInk can lock the device again, possibly permanently. Readers purchased from xteink.com are not locked. A locked reader does not appear in the browser's device list.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+  <p class="kicker">FAQ</p>
+  <h2>Questions and answers</h2>
+  <details><summary>Is Inkbuoy an official Xteink firmware?</summary><p>No. Inkbuoy is an independent open-source project, based on CrossPoint Reader. It is not affiliated with Xteink.</p></details>
+  <details><summary>Does installing Inkbuoy erase my books?</summary><p>No. The installer writes the reader's internal flash only. The SD card, with books, settings and messages, is not changed.</p></details>
+  <details><summary>Can I go back to the original firmware?</summary><p>The web installer can save a backup of the existing firmware before it writes. Keep that backup: it is what you need to return to the original software.</p></details>
+  <details><summary>What is the difference between the Xteink X4 and the X4 Pro for Inkbuoy?</summary><p>The X4 Pro has an ESP32-S3 with extra memory and gets every feature. The X4 shares the X3 build: no map, no Flipper Zero remote and shorter contact lists, and it is experimental.</p></details>
+  <details><summary>Does the X4 Pro need a separate radio for mesh messaging?</summary><p>Yes. The reader has Bluetooth and Wi-Fi but no LoRa radio. It pairs with a Meshtastic or MeshCore node.</p></details>
+  <details><summary>Do CrossPoint Reader features still work?</summary><p>Yes. Inkbuoy keeps the CrossPoint reader, including the Calibre plugin, OPDS catalogs and reading sync.</p></details>
+</div></section>
+<section><div class="wrap">
+  <h2>More about Inkbuoy</h2>
+  <div class="cards">
+    <a class="card" href="../"><h3>Inkbuoy</h3><p>Overview, supported devices, roadmap and installation.</p></a>
+    <a class="card" href="../meshtastic-e-reader/"><h3>Meshtastic on an e-reader</h3><p>Channels, direct messages, nodes and an offline map.</p></a>
+    <a class="card" href="../meshcore-e-reader/"><h3>MeshCore on an e-reader</h3><p>Channels, direct messages, contacts and rooms.</p></a>
+    <a class="card" href="../flipper-zero/"><h3>Flipper Zero remote screen</h3><p>The Flipper's screen, buttons and files on the X4 Pro.</p></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="../">Inkbuoy</a> · <a href="../meshtastic-e-reader/">Meshtastic on an e-reader</a> · <a href="../meshcore-e-reader/">MeshCore on an e-reader</a> · <a href="../flipper-zero/">Flipper Zero remote screen</a> · <a href="../xteink-x4-pro/">Xteink X4 Pro firmware</a> · <a href="../about/">About</a> · <a href="https://github.com/inkbuoy">GitHub</a> · <a href="mailto:incognati@incognati.com">incognati@incognati.com</a></p>
+  <p>Inkbuoy is an independent project. It is not affiliated with Xteink, Meshtastic LLC, the MeshCore project, Flipper Devices Inc. or the CrossPoint Reader project. Meshtastic® is a registered trademark of Meshtastic LLC. Other product names belong to their makers.</p>
+  <p>No cookies, trackers or third-party requests.</p>
+</div></footer>
+<div class="wrap kofi"><a class="btn go" href="https://ko-fi.com/X3U521F6CP" target="_blank" rel="noopener">Support this project on Ko-fi</a></div>
+<script>
+document.getElementById('theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>

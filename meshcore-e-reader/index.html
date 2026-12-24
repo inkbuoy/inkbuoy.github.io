@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeshCore on an e-reader: Inkbuoy client for the Xteink X4 Pro</title>
+<meta name="description" content="Use an e-ink reader as a MeshCore client. Inkbuoy pairs with a MeshCore node over Bluetooth for channels, direct messages, contacts, rooms and radio settings.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Incognati">
+<link rel="canonical" href="https://inkbuoy.com/meshcore-e-reader/">
+<meta name="theme-color" content="#0f1820">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Inkbuoy">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MeshCore on an e-reader: Inkbuoy client for the Xteink X4 Pro">
+<meta property="og:description" content="Use an e-ink reader as a MeshCore client. Inkbuoy pairs with a MeshCore node over Bluetooth for channels, direct messages, contacts, rooms and radio settings.">
+<meta property="og:url" content="https://inkbuoy.com/meshcore-e-reader/">
+<meta property="og:image" content="https://inkbuoy.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inkbuoy e-reader firmware shown on two e-ink readers, with the home screen and a mesh chat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MeshCore on an e-reader: Inkbuoy client for the Xteink X4 Pro">
+<meta name="twitter:description" content="Use an e-ink reader as a MeshCore client. Inkbuoy pairs with a MeshCore node over Bluetooth for channels, direct messages, contacts, rooms and radio settings.">
+<meta name="twitter:image" content="https://inkbuoy.com/img/og.png">
+<meta name="twitter:image:alt" content="Inkbuoy e-reader firmware shown on two e-ink readers, with the home screen and a mesh chat">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://incognati.com/#org",
+   "name": "Incognati",
+   "url": "https://incognati.com/",
+   "email": "incognati@incognati.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://inkbuoy.com/#website",
+   "name": "Inkbuoy",
+   "url": "https://inkbuoy.com/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://incognati.com/#org"
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://inkbuoy.com/meshcore-e-reader/#article",
+   "headline": "MeshCore on an e-ink reader",
+   "name": "MeshCore on an e-reader: Inkbuoy client for the Xteink X4 Pro",
+   "description": "Use an e-ink reader as a MeshCore client. Inkbuoy pairs with a MeshCore node over Bluetooth for channels, direct messages, contacts, rooms and radio settings.",
+   "url": "https://inkbuoy.com/meshcore-e-reader/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "image": [
+    "https://inkbuoy.com/img/meshcore.png",
+    "https://inkbuoy.com/img/chat.png"
+   ],
+   "author": {
+    "@id": "https://incognati.com/#org"
+   },
+   "publisher": {
+    "@id": "https://incognati.com/#org"
+   },
+   "isPartOf": {
+    "@id": "https://inkbuoy.com/#website"
+   },
+   "about": {
+    "@id": "https://inkbuoy.com/#software"
+   },
+   "mainEntityOfPage": "https://inkbuoy.com/meshcore-e-reader/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inkbuoy",
+     "item": "https://inkbuoy.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MeshCore on an e-reader",
+     "item": "https://inkbuoy.com/meshcore-e-reader/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://inkbuoy.com/meshcore-e-reader/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the default MeshCore Bluetooth PIN?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A node without a screen has the PIN 123456 unless its owner changed it. A node with a screen shows the PIN."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I join a MeshCore channel from the reader?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. The reader shows the channels saved on the node; joining a new channel needs the phone app. Joining from the reader is planned after version 1.0."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can one radio run Meshtastic and MeshCore?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A radio runs one firmware or the other, and the two networks do not talk to each other. Each client on the reader pairs with its own node."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can a MeshCore message be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "160 bytes for a direct message, and less in a channel. Accented letters and emoji use more than one byte."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the MeshCore client have a map?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. MeshCore contacts on the map are planned after version 1.0."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Has the MeshCore client been tested with real hardware?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Partly. In v0.8.5, public channel messages have been tested with a real node. The other functions have been tested on a computer only."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../inkbuoy-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../#top" aria-label="Inkbuoy"><img src="../inkbuoy-logo.svg" alt=""><span>Ink<b>buoy</b></span></a>
+  <nav aria-label="Sections"><a href="../#reading">Reading</a><a href="../#mesh">Messaging</a><a href="../#flipper">Flipper</a><a href="../#themes">Themes</a><a href="../#readers">Devices</a><a href="../#roadmap">Roadmap</a><a href="../#install">Install</a><a href="../#faq">FAQ</a><a href="../about/">About</a></nav>
+  <button id="theme" type="button">Light/dark</button>
+</div></header>
+
+<main id="top">
+<div class="mast"><div class="wrap title"><h1>MeshCore on an e-ink reader</h1><p>Inkbuoy includes a MeshCore client for ESP32 e-readers. The reader pairs over Bluetooth with a MeshCore node that runs companion firmware, and replaces the phone app for channels, direct messages and contacts.</p></div></div>
+<section><div class="wrap">
+  <p class="kicker"><a href="../">Inkbuoy</a> v0.8.5 · screens shown with sample data</p>
+  <div class="shots">
+    <figure><img src="../img/meshcore.png" width="480" height="800" loading="lazy" decoding="async" alt="Inkbuoy MeshCore client on an Xteink X4 Pro, with channels, direct messages and contacts"><figcaption><b>MeshCore</b>Channels, messages, contacts</figcaption></figure>
+    <figure><img src="../img/chat.png" width="480" height="800" loading="lazy" decoding="async" alt="MeshCore direct messages with delivery status on an e-ink reader"><figcaption><b>Chat</b>Direct messages with delivery status</figcaption></figure>
+  </div>
+</div></section>
+<section><div class="wrap text">
+  <p class="note">New in v0.8.5: public channel messages work with a real node. The other functions, rooms included, have been tested on a computer only.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>A reader that runs Inkbuoy.</strong> The Xteink X4 Pro is supported; <a href="../#readers">other builds</a> are experimental.</li>
+    <li><strong>A MeshCore node with Bluetooth companion firmware.</strong> The reader has no LoRa radio of its own.</li>
+  </ul>
+
+  <h2>Pairing</h2>
+  <p>Open MeshCore on the reader and tap the first line to scan. Names that start with <code>MeshCore-</code> are listed first. A node without a screen has the PIN 123456 unless its owner changed it; a node with a screen shows the PIN. A node talks to one app at a time, so disconnect it from a phone or computer first.</p>
+
+  <h2>Channels and direct messages</h2>
+  <ul>
+    <li><strong>Channels</strong> are those saved on the node. Joining a new channel needs the phone app.</li>
+    <li><strong>Direct chats</strong> start from Contacts. The node adds the people it hears by itself, unless that is turned off on the node.</li>
+    <li>A direct message shows <em>queued</em>, <em>sent</em>, then <em>delivered</em> or <em>not confirmed</em>. The reader sends a lost message again, up to three times, while it stays connected.</li>
+    <li>Nobody confirms channel messages: the protocol has no acknowledgement for them.</li>
+    <li>A message can be 160 bytes long, in a channel less. Accented letters use more than one byte. MeshCore has no replies or reactions.</li>
+    <li>In a channel, the sender's name is only text in the message, so anyone can write any name.</li>
+  </ul>
+
+  <h2>Contacts, repeaters and rooms</h2>
+  <p>The reader keeps up to 350 contacts, or 100 on the X3 and X4, which have less memory. Repeaters, sensors and rooms are hidden until you turn them on in MeshCore settings.</p>
+  <p>A room is a server that keeps posts and passes them on to everyone logged in. Open the room from Contacts, tap Message, then Log in, and type the room's password, or leave it empty if the room has none. With some passwords you can read but not post; the chat then shows <em>Read only</em>. The password is not stored on the reader.</p>
+
+  <h2>Radio settings</h2>
+  <p>Radio preset, frequency, bandwidth, spreading factor, coding rate, transmit power and name. The 25 presets are those the MeshCore community publishes for countries and regions. Choose one that is allowed where you are, and the same one as the others in your mesh. The reader reads the values back and says when the node did not take them.</p>
+
+  <h2>Background checks</h2>
+  <p>MeshCore and Meshtastic share one check interval: 5, 15, 30 or 60 minutes. With both in use, the reader checks one node after the other in the same wake-up, which saves battery.</p>
+  <p class="note">Meshtastic is a separate network with its own client: see <a href="../meshtastic-e-reader/">Meshtastic on an e-reader</a>.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+  <p class="kicker">FAQ</p>
+  <h2>Questions and answers</h2>
+  <details><summary>What is the default MeshCore Bluetooth PIN?</summary><p>A node without a screen has the PIN 123456 unless its owner changed it. A node with a screen shows the PIN.</p></details>
+  <details><summary>Can I join a MeshCore channel from the reader?</summary><p>Not yet. The reader shows the channels saved on the node; joining a new channel needs the phone app. Joining from the reader is planned after version 1.0.</p></details>
+  <details><summary>Can one radio run Meshtastic and MeshCore?</summary><p>No. A radio runs one firmware or the other, and the two networks do not talk to each other. Each client on the reader pairs with its own node.</p></details>
+  <details><summary>How long can a MeshCore message be?</summary><p>160 bytes for a direct message, and less in a channel. Accented letters and emoji use more than one byte.</p></details>
+  <details><summary>Does the MeshCore client have a map?</summary><p>Not yet. MeshCore contacts on the map are planned after version 1.0.</p></details>
+  <details><summary>Has the MeshCore client been tested with real hardware?</summary><p>Partly. In v0.8.5, public channel messages have been tested with a real node. The other functions have been tested on a computer only.</p></details>
+</div></section>
+<section><div class="wrap">
+  <h2>More about Inkbuoy</h2>
+  <div class="cards">
+    <a class="card" href="../"><h3>Inkbuoy</h3><p>Overview, supported devices, roadmap and installation.</p></a>
+    <a class="card" href="../meshtastic-e-reader/"><h3>Meshtastic on an e-reader</h3><p>Channels, direct messages, nodes and an offline map.</p></a>
+    <a class="card" href="../flipper-zero/"><h3>Flipper Zero remote screen</h3><p>The Flipper's screen, buttons and files on the X4 Pro.</p></a>
+    <a class="card" href="../xteink-x4-pro/"><h3>Xteink X4 Pro firmware</h3><p>What Inkbuoy adds to the X4 Pro, and how it differs on the X3 and X4.</p></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="../">Inkbuoy</a> · <a href="../meshtastic-e-reader/">Meshtastic on an e-reader</a> · <a href="../meshcore-e-reader/">MeshCore on an e-reader</a> · <a href="../flipper-zero/">Flipper Zero remote screen</a> · <a href="../xteink-x4-pro/">Xteink X4 Pro firmware</a> · <a href="../about/">About</a> · <a href="https://github.com/inkbuoy">GitHub</a> · <a href="mailto:incognati@incognati.com">incognati@incognati.com</a></p>
+  <p>Inkbuoy is an independent project. It is not affiliated with Xteink, Meshtastic LLC, the MeshCore project, Flipper Devices Inc. or the CrossPoint Reader project. Meshtastic® is a registered trademark of Meshtastic LLC. Other product names belong to their makers.</p>
+  <p>No cookies, trackers or third-party requests.</p>
+</div></footer>
+<div class="wrap kofi"><a class="btn go" href="https://ko-fi.com/X3U521F6CP" target="_blank" rel="noopener">Support this project on Ko-fi</a></div>
+<script>
+document.getElementById('theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>

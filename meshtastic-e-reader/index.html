@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meshtastic on an e-reader: Inkbuoy client for the Xteink X4 Pro</title>
+<meta name="description" content="Use an e-ink reader as a Meshtastic client. Inkbuoy pairs with a Meshtastic node over Bluetooth for channels, direct messages, a node list and an offline map.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Incognati">
+<link rel="canonical" href="https://inkbuoy.com/meshtastic-e-reader/">
+<meta name="theme-color" content="#0f1820">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Inkbuoy">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Meshtastic on an e-reader: Inkbuoy client for the Xteink X4 Pro">
+<meta property="og:description" content="Use an e-ink reader as a Meshtastic client. Inkbuoy pairs with a Meshtastic node over Bluetooth for channels, direct messages, a node list and an offline map.">
+<meta property="og:url" content="https://inkbuoy.com/meshtastic-e-reader/">
+<meta property="og:image" content="https://inkbuoy.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inkbuoy e-reader firmware shown on two e-ink readers, with the home screen and a mesh chat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meshtastic on an e-reader: Inkbuoy client for the Xteink X4 Pro">
+<meta name="twitter:description" content="Use an e-ink reader as a Meshtastic client. Inkbuoy pairs with a Meshtastic node over Bluetooth for channels, direct messages, a node list and an offline map.">
+<meta name="twitter:image" content="https://inkbuoy.com/img/og.png">
+<meta name="twitter:image:alt" content="Inkbuoy e-reader firmware shown on two e-ink readers, with the home screen and a mesh chat">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://incognati.com/#org",
+   "name": "Incognati",
+   "url": "https://incognati.com/",
+   "email": "incognati@incognati.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://inkbuoy.com/#website",
+   "name": "Inkbuoy",
+   "url": "https://inkbuoy.com/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://incognati.com/#org"
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://inkbuoy.com/meshtastic-e-reader/#article",
+   "headline": "Meshtastic on an e-ink reader",
+   "name": "Meshtastic on an e-reader: Inkbuoy client for the Xteink X4 Pro",
+   "description": "Use an e-ink reader as a Meshtastic client. Inkbuoy pairs with a Meshtastic node over Bluetooth for channels, direct messages, a node list and an offline map.",
+   "url": "https://inkbuoy.com/meshtastic-e-reader/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "image": [
+    "https://inkbuoy.com/img/nodes.png",
+    "https://inkbuoy.com/img/map.png",
+    "https://inkbuoy.com/img/home.png"
+   ],
+   "author": {
+    "@id": "https://incognati.com/#org"
+   },
+   "publisher": {
+    "@id": "https://incognati.com/#org"
+   },
+   "isPartOf": {
+    "@id": "https://inkbuoy.com/#website"
+   },
+   "about": {
+    "@id": "https://inkbuoy.com/#software"
+   },
+   "mainEntityOfPage": "https://inkbuoy.com/meshtastic-e-reader/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inkbuoy",
+     "item": "https://inkbuoy.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Meshtastic on an e-reader",
+     "item": "https://inkbuoy.com/meshtastic-e-reader/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://inkbuoy.com/meshtastic-e-reader/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I use Meshtastic without a phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, for daily use. The reader sends and receives messages, lists nodes and changes the main node settings. A few things still need the Meshtastic phone app, for example turning on position sharing for a channel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which Meshtastic firmware does the node need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Firmware 2.8 is the main target. Firmware 2.7 is tested too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the e-reader have a LoRa radio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The reader connects over Bluetooth to a separate Meshtastic node, which has the LoRa radio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the map need an internet connection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Node positions come from the mesh, and the shorelines come from a map file on the SD card."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can the reader and a phone use the same node?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, but not at the same time. Choose Disconnect on the reader to free the node for the phone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why are reactions shown as words?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The reader's font has no emoji, so a reaction is listed by its name."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../inkbuoy-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../#top" aria-label="Inkbuoy"><img src="../inkbuoy-logo.svg" alt=""><span>Ink<b>buoy</b></span></a>
+  <nav aria-label="Sections"><a href="../#reading">Reading</a><a href="../#mesh">Messaging</a><a href="../#flipper">Flipper</a><a href="../#themes">Themes</a><a href="../#readers">Devices</a><a href="../#roadmap">Roadmap</a><a href="../#install">Install</a><a href="../#faq">FAQ</a><a href="../about/">About</a></nav>
+  <button id="theme" type="button">Light/dark</button>
+</div></header>
+
+<main id="top">
+<div class="mast"><div class="wrap title"><h1>Meshtastic on an e-ink reader</h1><p>Inkbuoy turns an ESP32 e-reader into a Meshtastic client. The reader pairs with a Meshtastic node over Bluetooth and does the work of the phone app: it sends and receives messages, lists the nodes and draws a map.</p></div></div>
+<section><div class="wrap">
+  <p class="kicker"><a href="../">Inkbuoy</a> v0.8.5 · screens shown with sample data</p>
+  <div class="shots">
+    <figure><img src="../img/nodes.png" width="480" height="800" loading="lazy" decoding="async" alt="Meshtastic node list on an Xteink X4 Pro e-reader, with distance, hops and last heard"><figcaption><b>Nodes</b>Last heard, hops and distance</figcaption></figure>
+    <figure><img src="../img/map.png" width="480" height="800" loading="lazy" decoding="async" alt="Offline Meshtastic node map on an e-ink reader, with shorelines"><figcaption><b>Map</b>Nodes over lakes, rivers and coasts</figcaption></figure>
+    <figure><img src="../img/home.png" width="480" height="800" loading="lazy" decoding="async" alt="Inkbuoy home screen with Read, Meshtastic, MeshCore, Flipper Zero and Settings"><figcaption><b>Home</b>Meshtastic beside the book in progress</figcaption></figure>
+  </div>
+</div></section>
+<section><div class="wrap text">
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>A reader that runs Inkbuoy.</strong> The Xteink X4 Pro is supported. Builds for the Xteink X3, X4 and <a href="../#readers">other ESP32 e-readers</a> are experimental.</li>
+    <li><strong>A Meshtastic node with Bluetooth.</strong> The reader has no LoRa radio of its own. Meshtastic firmware 2.8 on the node is the main target; 2.7 is tested too.</li>
+    <li><strong>Nothing else.</strong> No phone, account or internet connection is needed to send and receive messages.</li>
+  </ul>
+
+  <h2>Messages</h2>
+  <p>Conversations for each channel and each direct chat, with message bubbles, replies and a delivery status for every message sent. While a chat is open the reader stays connected, so new messages appear as they arrive.</p>
+  <ul>
+    <li>On touch readers, tap a message to reply or to send a reaction. The reader's font has no emoji, so reactions are listed by name.</li>
+    <li>On readers with buttons only, Reply first offers a list of quick replies and the last five messages sent. The quick replies are a text file on the SD card that you can edit.</li>
+    <li>An envelope in the status bar marks an unread direct message, also while a book is open.</li>
+    <li>Messages are kept as text on the SD card. A new install of the firmware does not remove them.</li>
+  </ul>
+
+  <h2>Node list</h2>
+  <p>The list shows the nodes that your node knows, favourites first. It can be ordered by last heard, distance or name, and filtered to favourites, nodes heard directly, nodes with a position or ignored nodes.</p>
+  <p>A node's page shows distance and direction from your node, the age of its position, altitude, battery, signal, hardware and role. From there you can open a chat, ask for its position or battery level, trace the route to it, and mark it as favourite or ignored.</p>
+
+  <h2>Offline map</h2>
+  <p>The map shows the nodes that share a position. Swipe to move, tap a node for its name, distance and direction, and use the buttons to zoom. Lakes, rivers and coasts are drawn as plain lines from a map file on the SD card, made from OpenStreetMap data. No connection is used.</p>
+  <p>The map needs extra memory (PSRAM), so it is in the builds for the X4 Pro and the other ESP32-S3 readers. It has been tried only on the X4 Pro. The X3 and X4 do not show it.</p>
+
+  <h2>Node settings</h2>
+  <p>The first time a node without a region is connected, the reader asks where you will use it and sets that region with its standard radio preset. Later, Node settings changes the region, radio preset, hop limit, role, position interval and names of the paired node, and can restart it. The reader reads each setting back to check it.</p>
+
+  <h2>Background checks</h2>
+  <p>The reader can check for messages every 5, 15, 30 or 60 minutes while you read. Bluetooth is on only during a check. With <em>Check while asleep</em> on, the reader also wakes from sleep at the same interval, and goes back to sleep unless a direct message has arrived. This needs a battery level of 20% or more.</p>
+
+  <h2>Typing without a touch screen</h2>
+  <p>Readers with buttons only have two keyboards. <em>Grid</em> is a QWERTY letter grid moved with the arrow buttons. <em>Quick</em> needs two presses per letter and suggests words: first from recent chat messages, then from a built-in list of 10,000 English words.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The reader has no GPS. Your own position is the one your node has.</li>
+    <li>The reader keeps one Bluetooth connection at a time and saves one Meshtastic node.</li>
+    <li>A node talks to one app at a time. <em>Disconnect</em> frees the node for a phone, and the reader then stays off it until you connect again.</li>
+    <li>With firmware 2.8, a node shares no position until position sharing is on for the channel. That is changed in the Meshtastic phone app.</li>
+  </ul>
+  <p class="note">MeshCore is a separate network with its own client: see <a href="../meshcore-e-reader/">MeshCore on an e-reader</a>.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+  <p class="kicker">FAQ</p>
+  <h2>Questions and answers</h2>
+  <details><summary>Can I use Meshtastic without a phone?</summary><p>Yes, for daily use. The reader sends and receives messages, lists nodes and changes the main node settings. A few things still need the Meshtastic phone app, for example turning on position sharing for a channel.</p></details>
+  <details><summary>Which Meshtastic firmware does the node need?</summary><p>Firmware 2.8 is the main target. Firmware 2.7 is tested too.</p></details>
+  <details><summary>Does the e-reader have a LoRa radio?</summary><p>No. The reader connects over Bluetooth to a separate Meshtastic node, which has the LoRa radio.</p></details>
+  <details><summary>Does the map need an internet connection?</summary><p>No. Node positions come from the mesh, and the shorelines come from a map file on the SD card.</p></details>
+  <details><summary>Can the reader and a phone use the same node?</summary><p>Yes, but not at the same time. Choose Disconnect on the reader to free the node for the phone.</p></details>
+  <details><summary>Why are reactions shown as words?</summary><p>The reader's font has no emoji, so a reaction is listed by its name.</p></details>
+</div></section>
+<section><div class="wrap">
+  <h2>More about Inkbuoy</h2>
+  <div class="cards">
+    <a class="card" href="../"><h3>Inkbuoy</h3><p>Overview, supported devices, roadmap and installation.</p></a>
+    <a class="card" href="../meshcore-e-reader/"><h3>MeshCore on an e-reader</h3><p>Channels, direct messages, contacts and rooms.</p></a>
+    <a class="card" href="../flipper-zero/"><h3>Flipper Zero remote screen</h3><p>The Flipper's screen, buttons and files on the X4 Pro.</p></a>
+    <a class="card" href="../xteink-x4-pro/"><h3>Xteink X4 Pro firmware</h3><p>What Inkbuoy adds to the X4 Pro, and how it differs on the X3 and X4.</p></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="../">Inkbuoy</a> · <a href="../meshtastic-e-reader/">Meshtastic on an e-reader</a> · <a href="../meshcore-e-reader/">MeshCore on an e-reader</a> · <a href="../flipper-zero/">Flipper Zero remote screen</a> · <a href="../xteink-x4-pro/">Xteink X4 Pro firmware</a> · <a href="../about/">About</a> · <a href="https://github.com/inkbuoy">GitHub</a> · <a href="mailto:incognati@incognati.com">incognati@incognati.com</a></p>
+  <p>Inkbuoy is an independent project. It is not affiliated with Xteink, Meshtastic LLC, the MeshCore project, Flipper Devices Inc. or the CrossPoint Reader project. Meshtastic® is a registered trademark of Meshtastic LLC. Other product names belong to their makers.</p>
+  <p>No cookies, trackers or third-party requests.</p>
+</div></footer>
+<div class="wrap kofi"><a class="btn go" href="https://ko-fi.com/X3U521F6CP" target="_blank" rel="noopener">Support this project on Ko-fi</a></div>
+<script>
+document.getElementById('theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>

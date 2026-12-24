@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Inkbuoy</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1820">
+<link rel="icon" href="/inkbuoy-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="/" aria-label="Inkbuoy"><img src="/inkbuoy-logo.svg" alt=""><span>Ink<b>buoy</b></span></a>
+  <nav aria-label="Sections"><a href="/#reading">Reading</a><a href="/#mesh">Messaging</a><a href="/#flipper">Flipper</a><a href="/#readers">Devices</a><a href="/#install">Install</a><a href="/#faq">FAQ</a><a href="/about/">About</a></nav>
+  <button id="theme" type="button">Light/dark</button>
+</div></header>
+<main id="top">
+<div class="mast"><div class="wrap title"><h1>Page not found</h1><p>This address has no page. Start again from <a href="/">Inkbuoy</a>.</p></div></div>
+<section><div class="wrap">
+  <h2>Pages on this site</h2>
+  <div class="cards">
+    <a class="card" href="/"><h3>Inkbuoy</h3><p>Overview, supported devices, roadmap and installation.</p></a>
+    <a class="card" href="/meshtastic-e-reader/"><h3>Meshtastic on an e-reader</h3><p>Channels, direct messages, nodes and an offline map.</p></a>
+    <a class="card" href="/meshcore-e-reader/"><h3>MeshCore on an e-reader</h3><p>Channels, direct messages, contacts and rooms.</p></a>
+    <a class="card" href="/flipper-zero/"><h3>Flipper Zero remote screen</h3><p>The Flipper's screen, buttons and files on the X4 Pro.</p></a>
+    <a class="card" href="/xteink-x4-pro/"><h3>Xteink X4 Pro firmware</h3><p>What Inkbuoy adds to the X4 Pro, and how it differs on the X3 and X4.</p></a>
+  </div>
+</div></section>
+</main>
+<script>
+document.getElementById('theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>

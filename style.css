@@ -90,6 +90,9 @@ details p { padding: 0 0.9rem 0.9rem; color: var(--soft); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dk { display: block; } :root:not([data-theme="light"]) .lt { display: none; } }
 .kofi { text-align: center; padding-bottom: 2.6rem; } .kofi .btn { display: inline-block; }
 footer { padding: 2rem 0 1.8rem; font-size: 0.9rem; color: var(--soft); } footer p + p { margin-top: 0.6rem; }
+.text ol { max-width: 46rem; margin: 0.9rem 0 0; padding-left: 1.4rem; } .text p + ol { margin-top: 0.9rem; }
+.text * + h2 { margin-top: 2.4rem; } .text ul + p, .text ol + p, .text .table + h2 { margin-top: 0.9rem; } .text .table + h2 { margin-top: 2.4rem; }
+.text code { font: 0.9em var(--display); overflow-wrap: anywhere; } .title p { max-width: 46rem; } .kicker a { color: inherit; }
 
 @media (max-width: 760px) {
   nav { flex: 1; overflow-x: auto; scrollbar-width: none; } nav a { flex: none; }
